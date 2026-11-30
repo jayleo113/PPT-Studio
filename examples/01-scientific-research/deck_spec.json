@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "title": "FlashSparse-128K Technical Report",
+    "author": "PPT-Studio"
+  },
+  "slides": [
+    {
+      "background": "background",
+      "notes": "本演示文稿为基于 8× NVIDIA H100 SXM 硬件参数与 Llama-3.1-70B 结构的模拟基准研究案例，旨在验证长上下文动态块稀疏注意力的机制表达与科研汇报规范。",
+      "elements": [
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 0.22,
+          "h": 7.5,
+          "fill": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 1.1,
+          "w": 11.2,
+          "h": 0.4,
+          "text": "SYSTEMS & ML TECHNICAL REPORT  ·  SIMULATED BENCHMARK",
+          "fontRole": "mono",
+          "fontSize": 11,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 1.75,
+          "w": 11.4,
+          "h": 1.6,
+          "text": "FlashSparse-128K：动态块路由长上下文稀疏注意力",
+          "fontRole": "heading",
+          "fontSize": 33,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 3.55,
+          "w": 10.8,
+          "h": 0.9,
+          "text": "围绕 128K 推理访存瓶颈、块级路由机制、模拟加速与失效边界的技术汇报",
+          "fontRole": "body",
+          "fontSize": 15,
+          "color": "text_secondary"
+        },
+        {
+          "type": "line",
+          "x": 0.85,
+          "y": 5.3,
+          "w": 11.4,
+          "h": 0,
+          "color": "border",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 5.55,
+          "w": 11.4,
+          "h": 0.6,
+          "text": "数据口径：全篇实验数值均为模拟基准（Simulated Benchmark, 8× H100 SXM, BF16, L=131,072）",
+          "fontRole": "body",
+          "fontSize": 11,
+          "color": "text_muted"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "H100 SXM FP16 Tensor Core 峰值为 989 TFLOP/s，HBM3 带宽 3.35 TB/s，屋脊点为 295.2 FLOP/Byte。128K Dense Decode 算术强度仅 18.4 FLOP/B，93% 以上时间耗费在 KV-Cache 搬运。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "128K 推理受限于 KV-Cache 带宽与注意力冗余",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.15,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 1.45,
+          "w": 3.6,
+          "h": 0.9,
+          "text": "18.4 FLOP/B",
+          "fontRole": "mono",
+          "fontSize": 34,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 2.35,
+          "w": 3.6,
+          "h": 0.95,
+          "text": "Dense Decode 算术强度远低于 H100 屋脊点（295 FLOP/B），处于访存受限区。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 3.55,
+          "w": 3.6,
+          "h": 0.9,
+          "text": "82.3%",
+          "fontRole": "mono",
+          "fontSize": 34,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 4.45,
+          "w": 3.6,
+          "h": 0.95,
+          "text": "模拟统计显示 128K 注意力矩阵中 82.3% KV 块权重低于 1e-4。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "text_secondary"
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 4.65,
+          "y": 1.45,
+          "w": 8.0,
+          "h": 4.7,
+          "fill": "surface",
+          "line": "border",
+          "lineWidth": 0.8
+        },
+        {
+          "type": "text",
+          "x": 4.95,
+          "y": 1.7,
+          "w": 7.4,
+          "h": 0.45,
+          "text": "核心约束与设计目标",
+          "fontRole": "heading",
+          "fontSize": 15,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "text",
+          "x": 4.95,
+          "y": 2.3,
+          "w": 7.4,
+          "h": 3.5,
+          "text": "1. 静态滑窗会丢弃远距离关键信息（模拟 RULER 下降 19.4 pt）。\n\n2. 稀疏模式随 Query 动态变化，需在线路由而非离线剪枝。\n\n3. 路由阶段耗时必须低于总 Kernel 时间的 4%，避免抵消带宽收益。",
+          "fontRole": "body",
+          "fontSize": 13,
+          "lineSpacing": 1.35,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 6.85,
+          "w": 12.0,
+          "h": 0.35,
+          "text": "Source: Simulated profiling on Llama-3.1-70B topology, BF16, L = 131,072.",
+          "fontRole": "body",
+          "fontSize": 9.5,
+          "color": "text_muted"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "每个 64-token KV 块仅维护均值与极值包络摘要 K_env（额外显存占用 2.1%）。Query 块进入 SRAM 后先与 K_env 计算近似相关性并生成 Top-k 位掩码 M_i，再仅从 HBM 拉取活跃块执行融合 FlashAttention。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "块级路由与 SRAM 收集跳过 82% 无效 KV 读取",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "image",
+          "path": "assets/fig_attention_mechanism_v2.png",
+          "x": 0.65,
+          "y": 1.3,
+          "w": 12.0,
+          "h": 5.01,
+          "sizing": {
+            "type": "contain",
+            "w": 12.0,
+            "h": 5.01
+          }
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 6.42,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "Panel a：Sink + 局部滑窗 + 动态 Top-k 块分布；Panel b：Q_i 与包络摘要 K_env 在 SRAM 内生成掩码 M_i [模拟机制图]。",
+          "fontRole": "body",
+          "fontSize": 11,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "在 8K 短序列下，由于路由与索引构建存在固定开销，FlashSparse 与稠密基线接近（36ms vs 42ms）。超过 64K 后，HBM 搬运缩减成为主导因素，128K Prefill 延迟由 3,420ms 降至 1,005ms。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "模拟基准：128K Prefill 延迟较稠密基线降低 3.4×",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "chart",
+          "chartType": "bar",
+          "title": "a  Simulated Prefill Latency across Context Lengths (ms)",
+          "x": 0.65,
+          "y": 1.4,
+          "w": 7.4,
+          "h": 4.9,
+          "labels": [
+            "8K",
+            "32K",
+            "64K",
+            "128K"
+          ],
+          "series": [
+            {
+              "name": "Dense FlashAttn-2",
+              "values": [
+                42,
+                245,
+                890,
+                3420
+              ]
+            },
+            {
+              "name": "Static Sink+Window",
+              "values": [
+                38,
+                160,
+                410,
+                1280
+              ]
+            },
+            {
+              "name": "FlashSparse-128K",
+              "values": [
+                36,
+                138,
+                325,
+                1005
+              ]
+            }
+          ],
+          "colors": [
+            "text_muted",
+            "accent_secondary",
+            "accent"
+          ]
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 8.35,
+          "y": 1.4,
+          "w": 4.3,
+          "h": 4.9,
+          "fill": "surface",
+          "line": "border",
+          "lineWidth": 0.8
+        },
+        {
+          "type": "text",
+          "x": 8.6,
+          "y": 1.65,
+          "w": 3.8,
+          "h": 0.45,
+          "text": "延迟变化归因 [模拟基准]",
+          "fontRole": "heading",
+          "fontSize": 14.5,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "text",
+          "x": 8.6,
+          "y": 2.25,
+          "w": 3.8,
+          "h": 3.8,
+          "text": "• 8K 区间：路由固定开销占比较高，加速比仅 1.16×。\n\n• 64K 拐点：KV 块跳过带来的 HBM 带宽节省开始主导总耗时。\n\n• 128K 满载：模拟 TTFT 从 3.42s 降至 1.01s，缓解长文档首字延迟。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.35,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "算术强度从 18 升至 165 FLOP/Byte 后，有效算力利用率（MFU）从 6.1% 提升至 52.6%。同时将稀疏索引预加载至 Shared Memory，降低 Warp 分支发散。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "模拟 Roofline：算术强度由 18 升至 165 FLOP/B",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "image",
+          "path": "assets/fig_roofline_v2.png",
+          "x": 0.65,
+          "y": 1.4,
+          "w": 7.1,
+          "h": 4.88,
+          "sizing": {
+            "type": "contain",
+            "w": 7.1,
+            "h": 4.88
+          }
+        },
+        {
+          "type": "text",
+          "x": 8.05,
+          "y": 1.5,
+          "w": 4.6,
+          "h": 0.45,
+          "text": "硬件效率模拟结果",
+          "fontRole": "heading",
+          "fontSize": 15,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 8.05,
+          "y": 2.1,
+          "w": 4.6,
+          "h": 4.0,
+          "text": "1. 模拟 MFU 由 6.1% 提升至 52.6%，大幅脱离深访存瓶颈区。\n\n2. Tile 索引预加载至 Shared Memory，减少非连续访存引起的 Warp 停顿。\n\n3. 单位请求 HBM 流量下降 68%，提升单卡并发上限。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "lineSpacing": 1.35,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "消融实验对比了 12% 与 18% 两种 Top-k 保留比例。12% 虽达 3.85× 加速，但在 RULER 128K 下降 3.5 分；18% 在 5 组随机种子下与稠密基线分差 -0.3 分（双侧 t 检验 p=0.41）。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "模拟消融：Top-k 18% 取得 85.9 分与 3.40× 加速",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "table",
+          "x": 0.65,
+          "y": 1.45,
+          "w": 12.0,
+          "colW": [
+            3.2,
+            1.8,
+            1.8,
+            1.8,
+            1.7,
+            1.7
+          ],
+          "zebraFill": "surface",
+          "rows": [
+            [
+              "Method / Config [Simulated]",
+              "Retained KV",
+              "RULER 64K",
+              "RULER 128K",
+              "LongBench",
+              "Speedup"
+            ],
+            [
+              "Dense FlashAttention-2",
+              "100%",
+              "91.4",
+              "86.2",
+              "48.7",
+              "1.00×"
+            ],
+            [
+              "StreamingLLM (Sink+4K)",
+              "6.2%",
+              "64.8",
+              "51.3",
+              "39.1",
+              "4.10×"
+            ],
+            [
+              "H2O Heavy-Hitter",
+              "20.0%",
+              "84.1",
+              "76.5",
+              "45.8",
+              "2.35×"
+            ],
+            [
+              "FlashSparse (Top-k 12%)",
+              "12.0%",
+              "88.9",
+              "82.7",
+              "47.4",
+              "3.85×"
+            ],
+            [
+              "FlashSparse (Top-k 18%, Ours)",
+              "18.0%",
+              "91.2",
+              "85.9",
+              "48.6",
+              "3.40×"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 5.35,
+          "w": 12.0,
+          "h": 1.1,
+          "text": "统计边界说明：在 5 组随机种子与 13 项 RULER 子任务模拟评估中，Top-k 18%（85.9）与稠密基线（86.2）差值为 -0.3 pt（p = 0.41，当前样本量下未见统计显著退化，尚待真机全量验证）。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "浅层（L1–L8）承担局部语法与跨段对齐，需要 40%–62% 活跃 KV；深层（L24–L80）注意力高度聚焦于少数关键实体，14%–18% 即可覆盖 99% 注意力质量。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "层间稀疏度呈“浅层稠密、深层稀疏”分布",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "chart",
+          "chartType": "line",
+          "title": "Simulated Active KV Tile Ratio across Layers (%)",
+          "x": 0.65,
+          "y": 1.4,
+          "w": 12.0,
+          "h": 4.4,
+          "labels": [
+            "L1",
+            "L8",
+            "L16",
+            "L24",
+            "L32",
+            "L40",
+            "L48",
+            "L56",
+            "L64",
+            "L72",
+            "L80"
+          ],
+          "series": [
+            {
+              "name": "Required Active KV (%) for 99% Mass",
+              "values": [
+                62,
+                41,
+                29,
+                22,
+                18,
+                16,
+                15,
+                14,
+                15,
+                17,
+                19
+              ]
+            },
+            {
+              "name": "Uniform Budget Baseline (%)",
+              "values": [
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                18
+              ]
+            }
+          ],
+          "colors": [
+            "accent",
+            "accent_secondary"
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 6.05,
+          "w": 12.0,
+          "h": 0.8,
+          "text": "分层预算启示：前 8 层分配 40%–60% 预算、第 24–80 层收缩至 14%–18%，可在总显存不变下提升多跳推理稳健性 [模拟基准]。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "任何稀疏注意力都不能覆盖所有分布。当输入为无结构随机密码本或序列长度 <8K 时，路由要么无法节省带宽，要么会错失均匀分布的关键 Token，必须设置自动熵值门控回退至稠密路径。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "适用边界：短序列（<8K）与高熵检索回退稠密路径",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 1.5,
+          "w": 5.7,
+          "h": 0.45,
+          "text": "01  自动回退稠密路径的触发条件",
+          "fontRole": "heading",
+          "fontSize": 15,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 2.05,
+          "w": 5.7,
+          "h": 4.2,
+          "text": "• 序列长度 < 8K：块路由调度耗时接近直接计算，触发长度阈值回退标准 FlashAttention-2。\n\n• 高熵均匀分布（如随机密码本检索）：Router 检测到注意力熵超阈值时，动态将保留比例放宽至 45% 或回退稠密。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        },
+        {
+          "type": "line",
+          "x": 6.65,
+          "y": 1.5,
+          "w": 0.01,
+          "h": 4.8,
+          "color": "border",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 6.95,
+          "y": 1.5,
+          "w": 5.7,
+          "h": 0.45,
+          "text": "02  硬件与批处理约束",
+          "fontRole": "heading",
+          "fontSize": 15,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 6.95,
+          "y": 2.05,
+          "w": 5.7,
+          "h": 4.2,
+          "text": "• 依赖 Hopper (SM90) TMA 异步拷贝实现 3.4× 加速；在 Ampere (A100) 上模拟加速比降至 2.1×。\n\n• 异构批处理需按批内最大序列长度对齐 Tile 表，引入约 5% 填充开销。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "系统接口设计复用现有 PagedAttention 物理页分配器，不改变上层模型权重格式。当前所有开销指标均为基于 Kernel 周期模型的估算值。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 12.0,
+          "h": 0.65,
+          "text": "分页 KV 调度集成设计与模拟开销估算",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.65,
+          "y": 1.12,
+          "w": 12.0,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "table",
+          "x": 0.65,
+          "y": 1.55,
+          "w": 12.0,
+          "colW": [
+            2.8,
+            4.6,
+            4.6
+          ],
+          "zebraFill": "surface",
+          "rows": [
+            [
+              "Integration Module",
+              "Design Specification",
+              "Estimated Overhead [Simulated]"
+            ],
+            [
+              "KV Page Allocator",
+              "Reuse 64-token physical pages + 1 summary page",
+              "+2.1% VRAM"
+            ],
+            [
+              "Router Kernel",
+              "Fused Triton / CUTLASS epilogue in FP16",
+              "0.038 ms / layer"
+            ],
+            [
+              "Fallback Guard",
+              "Entropy gate -> Dense FlashAttention-2",
+              "< 0.5% latency jitter"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 4.7,
+          "w": 12.0,
+          "h": 1.5,
+          "text": "集成路径说明：通过扩展 PagedAttention 页表元数据即可接入 vLLM / SGLang 调度器；真实集群 P99 延迟与吞吐收益需在下一阶段真机压测中确认。",
+          "fontRole": "body",
+          "fontSize": 13,
+          "lineSpacing": 1.4,
+          "color": "text_primary"
+        }
+      ]
+    },
+    {
+      "background": "dark_band",
+      "notes": "结论严格限定在模拟基准范围内：Top-k 18% 取得 85.9（基线 86.2），p=0.41 说明在 5 组种子下未观测到显著退化，但仍需真机长上下文基准与极端分布测试。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 1.0,
+          "w": 11.4,
+          "h": 0.45,
+          "text": "CONCLUSION & VERIFICATION PLAN",
+          "fontRole": "mono",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#60A5FA"
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 1.6,
+          "w": 11.4,
+          "h": 1.0,
+          "text": "模拟结论：RULER 128K 达 85.9（基线 86.2）",
+          "fontRole": "heading",
+          "fontSize": 28,
+          "bold": true,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "line",
+          "x": 0.85,
+          "y": 2.85,
+          "w": 11.4,
+          "h": 0,
+          "color": "#334155",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 3.25,
+          "w": 11.4,
+          "h": 2.8,
+          "text": "1. 模拟精度与统计边界：Top-k 18% 在 RULER 128K 得分为 85.9（稠密基线 86.2），5 组种子检验 p = 0.41（未见统计显著退化，尚不能等同于等效或无差异）。\n2. 模拟加速来源：算术强度由 18 升至 165 FLOP/B，128K Prefill 延迟降低 3.4×。\n3. 下一步验证：在 8× H100 真机集群完成端到端长上下文压测与高熵回退门控校准。",
+          "fontRole": "body",
+          "fontSize": 14,
+          "lineSpacing": 1.45,
+          "color": "#E2E8F0"
+        }
+      ]
+    }
+  ]
+}

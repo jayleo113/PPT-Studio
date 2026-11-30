@@ -1,0 +1,82 @@
+[
+  {
+    "slide": 1,
+    "title": "FlashSparse-128K：动态块路由长上下文稀疏注意力",
+    "question_answered": "本报告研究什么问题与数据范围是什么？",
+    "evidence_source": "模拟基准声明（8× H100 SXM, Llama-3.1-70B 配置）",
+    "narrative_role": "确立研究主题与模拟基准边界",
+    "layout_rationale": "科研封面左色带 + 范围声明"
+  },
+  {
+    "slide": 2,
+    "title": "128K 推理受限于 KV-Cache 带宽与注意力冗余",
+    "question_answered": "为什么现有长上下文推理需要稀疏化？",
+    "evidence_source": "18.4 FLOP/B 访存比与 82.3% 低权重 KV 块分布 [模拟基准]",
+    "narrative_role": "建立性能瓶颈与设计约束",
+    "layout_rationale": "左侧核心瓶颈指标 + 右侧三条设计约束"
+  },
+  {
+    "slide": 3,
+    "title": "块级路由与 SRAM 收集跳过 82% 无效 KV 读取",
+    "question_answered": "算法如何动态识别并跳过无效 KV 块？",
+    "evidence_source": "32×32 因果稀疏热力图与张量流示意图",
+    "narrative_role": "阐明核心机制与 2.1% 摘要开销",
+    "layout_rationale": "Nature 双面板（Panel a 热力图 + Panel b 张量流）"
+  },
+  {
+    "slide": 4,
+    "title": "模拟基准：128K Prefill 延迟较稠密基线降低 3.4×",
+    "question_answered": "动态块路由在不同序列长度下带来多大加速？",
+    "evidence_source": "8K–128K Prefill 延迟对比 [模拟基准]",
+    "narrative_role": "给出端到端吞吐实验证据",
+    "layout_rationale": "左侧原生柱状图 + 右侧拐点归因"
+  },
+  {
+    "slide": 5,
+    "title": "模拟 Roofline：算术强度由 18 升至 165 FLOP/B",
+    "question_answered": "加速的硬件根因是什么？",
+    "evidence_source": "H100 SXM Roofline 模型 [模拟基准]",
+    "narrative_role": "从硬件访存角度解释加速来源",
+    "layout_rationale": "左侧 Roofline 图 + 右侧硬件效率说明"
+  },
+  {
+    "slide": 6,
+    "title": "模拟消融：Top-k 18% 取得 85.9 分与 3.40× 加速",
+    "question_answered": "保留多少 KV 块能在精度与速度间取得平衡？",
+    "evidence_source": "RULER / LongBench 模拟消融对比表",
+    "narrative_role": "确定 18% 阈值及统计检验结果",
+    "layout_rationale": "原生数据对比表 + 底部 p=0.41 说明"
+  },
+  {
+    "slide": 7,
+    "title": "层间稀疏度呈“浅层稠密、深层稀疏”分布",
+    "question_answered": "各 Transformer 层的稀疏需求是否一致？",
+    "evidence_source": "L1–L80 层所需活跃 KV 比例模拟曲线",
+    "narrative_role": "揭示层级规律并指导预算分配",
+    "layout_rationale": "全宽原生折线图 + 底部架构启示"
+  },
+  {
+    "slide": 8,
+    "title": "适用边界：短序列（<8K）与高熵检索回退稠密路径",
+    "question_answered": "该方法在什么条件下失效或退化？",
+    "evidence_source": "回退阈值分析与 SM90/SM80 架构差异",
+    "narrative_role": "诚实界定失效条件与硬件限制",
+    "layout_rationale": "双栏对称对比（回退触发条件 vs 硬件约束）"
+  },
+  {
+    "slide": 9,
+    "title": "分页 KV 调度集成设计与模拟开销估算",
+    "question_answered": "如何接入现有 PagedAttention 推理框架？",
+    "evidence_source": "三层集成模块设计与模拟开销表",
+    "narrative_role": "给出可落地的工程接口方案",
+    "layout_rationale": "原生集成表 + 模拟端到端预期"
+  },
+  {
+    "slide": 10,
+    "title": "模拟结论：RULER 128K 达 85.9（基线 86.2）",
+    "question_answered": "本项模拟研究可以得出哪些有证据支撑的结论？",
+    "evidence_source": "模拟消融表、Roofline 与 5 组种子检验（p=0.41）",
+    "narrative_role": "收束全文并明确后续验证方向",
+    "layout_rationale": "深色收束页 + 三条定量结论"
+  }
+]

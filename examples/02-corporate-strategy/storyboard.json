@@ -1,0 +1,82 @@
+[
+  {
+    "slide": 1,
+    "title": "董事会决策案：2026–2030 工业软件出海战略与 $12M 预算",
+    "question_answered": "本次董事会需要审议什么决策与金额？",
+    "evidence_source": "战略规划部 2026 Q4 董事会审议提案",
+    "narrative_role": "开篇点明决策主题与核心预算",
+    "layout_rationale": "深海蓝封面 + 底部钴蓝决策条"
+  },
+  {
+    "slide": 2,
+    "title": "执行摘要：先东盟、后欧洲，首期投入 $12M 并在 M6 复核",
+    "question_answered": "建议走哪条路线、投多少钱、何时复核？",
+    "evidence_source": "Gartner 2026 预测、$12M 分期预算与 M6 门控",
+    "narrative_role": "一页给出完整路线、资金与复核机制",
+    "layout_rationale": "MECE 三栏直列（路线 / 抓手 / 资金与复核）"
+  },
+  {
+    "slide": 3,
+    "title": "东盟离散制造 MES 增速 18.6%，提供最快切入窗口",
+    "question_answered": "为什么优先重仓东南亚而非直接强攻欧洲？",
+    "evidence_source": "2026–2030E 分区域 SAM 规模柱状图",
+    "narrative_role": "用增速与决策周期论证东盟先行",
+    "layout_rationale": "左侧原生柱状图 + 右侧区域对比研判"
+  },
+  {
+    "slide": 4,
+    "title": "10–14 周交付与 42 套工艺包形成 40%–50% TCO 优势",
+    "question_answered": "面对西门子/SAP，我们凭什么赢单？",
+    "evidence_source": "2×2 竞争定位矩阵 + TCO/周期对比表",
+    "narrative_role": "证明差异化竞争力而非低价内卷",
+    "layout_rationale": "左侧定位矩阵 + 右侧精简对比表"
+  },
+  {
+    "slide": 5,
+    "title": "海外工厂最紧迫需求为快速上线（82%）与良率追溯（76%）",
+    "question_answered": "客户为什么愿意为我们的方案买单？",
+    "evidence_source": "84 位海外厂长采购优先级调研",
+    "narrative_role": "将客户痛点映射至产品本地化改造",
+    "layout_rationale": "左侧横向条形图 + 右侧三项改造动作"
+  },
+  {
+    "slide": 6,
+    "title": "双轨 GTM：M1 设立新加坡直营中心，M13 启动法兰克福合规",
+    "question_answered": "两大战区具体怎么落地、如何控制获客成本？",
+    "evidence_source": "全球扩张走廊图 + Track A/B 落地动作",
+    "narrative_role": "连接市场优先级与具体组织落子",
+    "layout_rationale": "左侧扩张地图 + 右侧双轨执行要点"
+  },
+  {
+    "slide": 7,
+    "title": "2029E 海外 ARR 达 $42.0M，东盟占期末盘子 65.5%",
+    "question_answered": "各业务增量如何撑起 $42.0M 期末 ARR？",
+    "evidence_source": "原生可编辑 ARR 瀑布桥图与单位经济指标",
+    "narrative_role": "统一期末占比（65.5%）与净增量（73.3%）口径",
+    "layout_rationale": "左侧原生堆叠瀑布图 + 右侧核心财务指标"
+  },
+  {
+    "slide": 8,
+    "title": "四项核心风险：GDPR 数据主权与双语交付通过前置节点缓释",
+    "question_answered": "出海过程中最大的风险是什么、如何兜底？",
+    "evidence_source": "四维风险与前置缓释措施表",
+    "narrative_role": "在提请拨款前展示风控边界",
+    "layout_rationale": "原生风险矩阵表 + 底部风控治理规则"
+  },
+  {
+    "slide": 9,
+    "title": "18 个月三阶段落地里程碑与 M6 阶段门控条件",
+    "question_answered": "资金拨付后 18 个月怎么推进、凭什么解锁二期资金？",
+    "evidence_source": "M1–M18 三阶段组织/产品/商业里程碑表",
+    "narrative_role": "将执行进度直接绑定二期 $6M 拨款门槛",
+    "layout_rationale": "三阶段原生里程碑表 + 底部 M6 门控条款"
+  },
+  {
+    "slide": 10,
+    "title": "提请董事会批准 $12M 分期拨款与新加坡实体设立",
+    "question_answered": "董事会今天需要表决通过哪三项具体授权？",
+    "evidence_source": "前述市场、财务与 M6 门控论证汇总",
+    "narrative_role": "收束全文并给出可执行表决条款",
+    "layout_rationale": "深色决议页 + 三条明确表决事项"
+  }
+]

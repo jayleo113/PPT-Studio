@@ -1,0 +1,70 @@
+{
+  "id": "corporate-strategy",
+  "name": "Corporate Strategy",
+  "category": "Management Consulting",
+  "philosophy": "McKinsey/BCG executive clarity: action-title governing insights, MECE structured columns, tracker breadcrumbs, high signal-to-noise charts, and disciplined navy/slate/cobalt hierarchy.",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#F3F6FA",
+    "surface_alt": "#E6ECF5",
+    "text_primary": "#0B1F3A",
+    "text_secondary": "#334E68",
+    "text_muted": "#627D98",
+    "accent": "#005EB8",
+    "accent_secondary": "#0E7490",
+    "highlight": "#D97706",
+    "border": "#CBD5E1",
+    "dark_band": "#0B1F3A"
+  },
+  "fonts": {
+    "heading": "Segoe UI",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 36,
+    "slideTitle": 21,
+    "sectionTitle": 28,
+    "subheading": 15,
+    "body": 14,
+    "caption": 10,
+    "kpi": 34,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.60,
+    "marginRight": 0.60,
+    "marginTop": 0.50,
+    "marginBottom": 0.45,
+    "colGutter": 0.22,
+    "rowGutter": 0.16
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.24,
+    "targetEmptyRatioMax": 0.40,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "Every slide title must be an action title (conclusion, not topic label)",
+    "No decorative rounded pill tags",
+    "No repeating 3-card-with-icon layouts across consecutive slides",
+    "Include bottom source/scope footnote on data slides"
+  ],
+  "layoutRhythm": [
+    "executive-cover-dark-band",
+    "executive-summary-grid",
+    "chart-left-implication-right",
+    "mece-matrix-table",
+    "bridge-comparison-split",
+    "roadmap-horizon"
+  ]
+}

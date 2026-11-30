@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Claim Registry",
+  "type": "object",
+  "required": ["schema_version", "project_id", "claims"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "text", "status", "used_in_slides"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "text": { "type": "string" },
+          "status": { "type": "string", "enum": ["verified", "user_provided", "estimate", "forecast", "hypothetical", "simulation", "disputed", "unsupported"] },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "dataset_id": { "type": ["string", "null"] },
+          "allowed_wording": { "type": "string" },
+          "prohibited_implications": { "type": "array", "items": { "type": "string" } },
+          "used_in_slides": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

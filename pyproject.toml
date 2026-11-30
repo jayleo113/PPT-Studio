@@ -1,0 +1,19 @@
+[project]
+name = "ppt-studio"
+version = "0.1.0"
+description = "Professional PowerPoint Studio Agent Harness for anti-AI-aesthetic, native-editable PPTX generation."
+requires-python = ">=3.11"
+dependencies = [
+    "python-pptx>=1.0.2",
+    "lxml>=5.0.0",
+    "pillow>=11.0.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "fonttools>=4.50.0",
+    "pyyaml>=6.0.0",
+    "jsonschema>=4.20.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

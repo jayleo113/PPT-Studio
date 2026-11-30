@@ -1,0 +1,36 @@
+{
+  "project_name": "PPT-Studio",
+  "default_mode": "boutique",
+  "slide_dimensions_in": { "width": 13.333, "height": 7.5 },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "prefer_powerpoint_com": true,
+    "fallback_order": ["powerpoint-com", "libreoffice-pdftoppm", "openxml-preview"]
+  },
+  "fonts": {
+    "default_ea_fallback": "Microsoft YaHei UI",
+    "verified_windows_fonts": [
+      "Georgia",
+      "Garamond",
+      "Arial",
+      "Segoe UI",
+      "Consolas",
+      "Calibri",
+      "Microsoft YaHei UI",
+      "Noto Sans SC"
+    ]
+  },
+  "rubric": {
+    "pass_threshold": 90.0,
+    "weights": {
+      "visual_design": 25,
+      "narrative_quality": 20,
+      "info_efficiency": 15,
+      "anti_ai": 15,
+      "chart_asset": 10,
+      "native_editability": 10,
+      "engineering_compat": 5
+    }
+  }
+}

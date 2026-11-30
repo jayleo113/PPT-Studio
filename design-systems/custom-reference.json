@@ -1,0 +1,67 @@
+{
+  "id": "custom-reference",
+  "name": "Custom Reference",
+  "category": "Dynamic Reference-Derived System",
+  "philosophy": "Dynamically instantiated from user-provided reference decks, brand guidelines, or Figma/Pentagram/editorial benchmarks. Override tokens after Art Director analysis.",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#F5F5F5",
+    "surface_alt": "#E5E5E5",
+    "text_primary": "#171717",
+    "text_secondary": "#404040",
+    "text_muted": "#737373",
+    "accent": "#2563EB",
+    "accent_secondary": "#0F766E",
+    "highlight": "#D97706",
+    "border": "#D4D4D4",
+    "dark_band": "#171717"
+  },
+  "fonts": {
+    "heading": "Segoe UI",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 40,
+    "slideTitle": 24,
+    "sectionTitle": 32,
+    "subheading": 14,
+    "body": 13,
+    "caption": 9.5,
+    "kpi": 36,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.65,
+    "marginRight": 0.65,
+    "marginTop": 0.55,
+    "marginBottom": 0.50,
+    "colGutter": 0.22,
+    "rowGutter": 0.18
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.28,
+    "targetEmptyRatioMax": 0.48,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "Must document source reference and extracted grid/color/type ratios before generation",
+    "Avoid unmotivated gradients, rounded-card repetition, and generic icon badges"
+  ],
+  "layoutRhythm": [
+    "cover",
+    "asymmetric-split",
+    "data-focus",
+    "visual-anchor",
+    "closing"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Issues",
+  "type": "object",
+  "required": ["schema_version", "project_id", "issues"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issue_id", "severity", "slide_id", "category", "observation", "expected", "owner", "invalidate"],
+        "properties": {
+          "issue_id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocking", "warning", "info"] },
+          "slide_id": { "type": "string" },
+          "element_id": { "type": ["string", "null"] },
+          "category": { "type": "string" },
+          "observation": { "type": "string" },
+          "expected": { "type": "string" },
+          "owner": { "type": "string" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "invalidate": { "type": "array", "items": { "type": "string" } },
+          "recheck": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

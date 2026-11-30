@@ -1,0 +1,82 @@
+[
+  {
+    "slide": 1,
+    "title": "AURA STUDIO ONE：静默之中，算力澎湃",
+    "question_answered": "这是什么产品，它代表什么体验承诺？",
+    "evidence_source": "产品暗场主视觉 + 168×168×135mm 一体铝规格",
+    "narrative_role": "产品发布主承诺与第一视觉印象",
+    "layout_rationale": "全屏 3D 主视觉 + 顶部留白居中主标题"
+  },
+  {
+    "slide": 2,
+    "title": "性能不该以风扇噪音为代价",
+    "question_answered": "它解决桌面工作站用户什么长期痛点？",
+    "evidence_source": "传统 400W+ 塔式机箱高噪痛点定位",
+    "narrative_role": "确立产品立场与用户共鸣",
+    "layout_rationale": "深黑极简宣言页"
+  },
+  {
+    "slide": 3,
+    "title": "满载 420W 仅 19 dBA，低于深夜图书馆底噪",
+    "question_answered": "“安静”具体量化到什么程度、在什么条件下测得？",
+    "evidence_source": "19 dBA 声压级指标与 420W 持续负载条件",
+    "narrative_role": "用可验证体验指标兑现核心承诺",
+    "layout_rationale": "超大核心指标 + 测试条件底注"
+  },
+  {
+    "slide": 4,
+    "title": "双腔体 3D 均热板与 140mm 层流风道",
+    "question_answered": "420W 热量是如何在 3.8L 小机身内无声散出的？",
+    "evidence_source": "概念三层垂直热力学剖面 + 原生部件标注（未实机验证）",
+    "narrative_role": "用内部结构把“静音散热”讲实",
+    "layout_rationale": "白底高反差转场 + 左侧剖面 + 右侧三段指针"
+  },
+  {
+    "slide": 5,
+    "title": "本地 70B 模型与 8K 渲染提速最高 3.4×",
+    "question_answered": "安静之外，它的绝对算力与内存容量有多强？",
+    "evidence_source": "4 项创作负载加速对比图 + 192GB HBM3e",
+    "narrative_role": "证明静音未牺牲性能，反而实现跨代跃升",
+    "layout_rationale": "左侧深色原生横向条形图 + 右侧 192GB 指标"
+  },
+  {
+    "slide": 6,
+    "title": "整块 6061-T6 再生铝 CNC 一体成型",
+    "question_answered": "摆在桌面上的体积、材质与做工质感如何？",
+    "evidence_source": "Leica 级微距铝材摄影 + 3.8L / 168mm 尺寸",
+    "narrative_role": "回答桌搭体积与工业工艺购买问题",
+    "layout_rationale": "浅灰材质页 + 左侧规格排版 + 右侧微距大图"
+  },
+  {
+    "slide": 7,
+    "title": "5× Thunderbolt 5 与双万兆，桌面无需扩展坞",
+    "question_answered": "外接多屏、NAS 和摄影卡是否够用？",
+    "evidence_source": "背部 I/O 实拍特写（5× TB5 + 双 10GbE + SD）",
+    "narrative_role": "打消小型主机扩展性不足的购买顾虑",
+    "layout_rationale": "居中背部实拍图 + 下方三列原生接口参数"
+  },
+  {
+    "slide": 8,
+    "title": "为 AI 训练、8K 调色与工业仿真而设",
+    "question_answered": "买回去在实际工作流中能怎么用？",
+    "evidence_source": "胡桃木桌面 + 6K 调色示波器实景图",
+    "narrative_role": "锚定三类高价值目标买家使用场景",
+    "layout_rationale": "全屏实景图 + 左侧深色半透遮罩三类场景"
+  },
+  {
+    "slide": 9,
+    "title": "Pro 与 Ultra 双配置对比与核心规格",
+    "question_answered": "两款型号在算力、内存与价格上如何选择？",
+    "evidence_source": "Pro / Ultra 原生规格与售价对比表",
+    "narrative_role": "帮助买家快速完成配置决策",
+    "layout_rationale": "白底极简对比表"
+  },
+  {
+    "slide": 10,
+    "title": "12 月 5 日开启预售，RMB 24,999 起",
+    "question_answered": "什么时候能买、起售价是多少？",
+    "evidence_source": "预售与正式发售日期、起售价",
+    "narrative_role": "发布会收尾与购买行动号召",
+    "layout_rationale": "深黑居中预售行动页"
+  }
+]

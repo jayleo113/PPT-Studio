@@ -1,0 +1,68 @@
+{
+  "id": "documentary-narrative",
+  "name": "Documentary Narrative",
+  "category": "Photojournalism & Visual Storytelling",
+  "philosophy": "Magnum / National Geographic visual pacing: dark charcoal and warm stone surfaces, full-bleed documentary photography, restrained captions, and emotional breathing room.",
+  "palette": {
+    "background": "#141413",
+    "surface": "#1F1F1D",
+    "surface_alt": "#2B2B28",
+    "text_primary": "#F4F2ED",
+    "text_secondary": "#C9C5BC",
+    "text_muted": "#8C887F",
+    "accent": "#EAB308",
+    "accent_secondary": "#D97706",
+    "highlight": "#F4F2ED",
+    "border": "#3A3A35",
+    "dark_band": "#0C0C0B"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Noto Sans SC"
+  },
+  "typeScale": {
+    "coverTitle": 44,
+    "slideTitle": 28,
+    "sectionTitle": 36,
+    "subheading": 16,
+    "body": 14,
+    "caption": 10,
+    "kpi": 46,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.70,
+    "marginRight": 0.70,
+    "marginTop": 0.60,
+    "marginBottom": 0.55,
+    "colGutter": 0.26,
+    "rowGutter": 0.22
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.35,
+    "targetEmptyRatioMax": 0.58,
+    "maxBulletsPerZone": 3
+  },
+  "chartStyle": {
+    "gridlines": "none",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 2
+  },
+  "antiAiConstraints": [
+    "No synthetic/plastic AI stock illustrations",
+    "No corporate bullet lists; prioritize photographic evidence + concise narrative captions",
+    "Use high-contrast readable overlays when placing text near imagery"
+  ],
+  "layoutRhythm": [
+    "full-bleed-hero-cover",
+    "photo-essay-7-5-split",
+    "triptych-or-diptych-frame",
+    "quote-on-dark-canvas",
+    "field-data-with-context"
+  ]
+}

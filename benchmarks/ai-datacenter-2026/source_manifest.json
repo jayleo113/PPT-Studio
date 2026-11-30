@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "ai-datacenter-2026",
+  "retrieved_at": "2026-11-30",
+  "sources": [
+    {
+      "source_id": "SRC_IEA_2025",
+      "publisher": "International Energy Agency (IEA)",
+      "title": "Energy and AI / Electricity Analysis",
+      "url": "https://www.iea.org/",
+      "key_facts": ["2024 global DC electricity ~415 TWh (~1.5% global)", "2026 ~485-500+ TWh", "2030 Base Case ~945 TWh (~3% global)"]
+    },
+    {
+      "source_id": "SRC_HYPERSCALER_CAPEX",
+      "publisher": "Company Guidance & Market Trackers (Business Insider / WalnutInvest / MLQ)",
+      "title": "Big-4 Hyperscaler AI Infrastructure CapEx (Amazon, Alphabet, Microsoft, Meta)",
+      "key_facts": ["2024 combined ~$229B (AMZN $78B, GOOGL $52B, MSFT ~$58B, META $39B)", "2025 ~$360-415B (AMZN $128B, GOOGL $91B, MSFT ~$74B, META ~$69B)", "2026 guidance ~$725-755B midpoint (AMZN ~$220B, GOOGL ~$200B, MSFT ~$180B, META ~$140B)"]
+    },
+    {
+      "source_id": "SRC_GB200_SPEC",
+      "publisher": "NVIDIA / Supermicro / Data Center Engineering Specs",
+      "title": "GB200 NVL72 Rack Power Density & Direct Liquid Cooling",
+      "key_facts": ["Legacy air-cooled rack 5-10 kW; H100 air max ~40 kW; GB200 NVL72 nominal 120 kW, peak 130-132 kW", "Air-cooled high-density PUE 1.5-1.6 vs DLC PUE 1.1-1.2"]
+    }
+  ]
+}

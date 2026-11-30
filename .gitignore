@@ -1,0 +1,16 @@
+# Python / Node environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Local caches, personal projects & build artifacts
+assets/cache/
+projects/
+output/
+benchmarks/*/outputs/
+*.tmp.pptx
+*.log
+.DS_Store
+Thumbs.db

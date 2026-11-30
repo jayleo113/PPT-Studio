@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "description": "Structured design reference benchmarks analyzed by grid, typography hierarchy, color ratio, whitespace, focal gravity, and inter-slide rhythm.",
+  "references": [
+    {
+      "id": "ref-apple-keynote",
+      "name": "Apple Product Keynote",
+      "domain": "Product Launch / Hardware & Software",
+      "source": "Apple Special Events (Public Keynote Broadcasts)",
+      "license_note": "Analytical design pattern reference only; no proprietary Apple assets or SF Pro font redistribution.",
+      "mapped_design_system": "apple-minimalism",
+      "grid_analysis": {
+        "aspect": "16:9",
+        "margins_pct": { "left": 6.0, "right": 6.0, "top": 8.5, "bottom": 8.0 },
+        "typical_zones_per_slide": "1-2 (single hero visual + short headline or KPI)",
+        "whitespace_ratio": "0.45 - 0.70"
+      },
+      "typography": {
+        "scale_ratio": "3.2x (52pt display vs 16pt subhead)",
+        "alignment": "centered on hero statements; flush-left on spec splits",
+        "max_words_per_slide": 28
+      },
+      "color_ratio": "85% deep charcoal/pure black or crisp white, 12% muted silver text, 3% single vibrant accent",
+      "rhythm_pattern": "Alternates high-impact dark hero slides with bright light-mode technical deep-dives"
+    },
+    {
+      "id": "ref-nature-figures",
+      "name": "Nature & Science Journal Figures",
+      "domain": "Scientific Research & Academic Publishing",
+      "source": "Springer Nature Author Figure Guidelines (89mm / 183mm column standards)",
+      "license_note": "Public editorial formatting guidelines; analytical reference.",
+      "mapped_design_system": "scientific-editorial",
+      "grid_analysis": {
+        "aspect": "16:9 adapted from 183mm double-column modular panels",
+        "margins_pct": { "left": 4.9, "right": 4.9, "top": 7.3, "bottom": 6.4 },
+        "typical_zones_per_slide": "2-3 (a/b/c labeled panels + concise takeaway)",
+        "whitespace_ratio": "0.28 - 0.42"
+      },
+      "typography": {
+        "scale_ratio": "1.8x (22pt conclusion title vs 12.5pt body)",
+        "panel_labels": "Bold lowercase a, b, c at top-left of each figure panel",
+        "max_words_per_slide": 85
+      },
+      "color_ratio": "82% pure white canvas, 13% slate/navy typography, 5% colorblind-safe Okabe-Ito/clinical accents",
+      "rhythm_pattern": "Alternates experimental setup, multi-panel empirical charts, ablation tables, and synthesis takeaways"
+    },
+    {
+      "id": "ref-swiss-brockmann",
+      "name": "Swiss International Typographic Style",
+      "domain": "Graphic Design, Architecture, Cultural & Brand Decks",
+      "source": "Josef Müller-Brockmann — Grid Systems in Graphic Design",
+      "license_note": "Historical design methodology reference.",
+      "mapped_design_system": "swiss-typography",
+      "grid_analysis": {
+        "aspect": "16:9 12-column x 6-row mathematical modular grid",
+        "margins_pct": { "left": 4.5, "right": 4.5, "top": 6.7, "bottom": 6.0 },
+        "typical_zones_per_slide": "2-4 asymmetric grid cells with explicit empty columns",
+        "whitespace_ratio": "0.35 - 0.55"
+      },
+      "typography": {
+        "scale_ratio": "3.0x+ (36-44pt display vs 12.5pt flush-left body)",
+        "alignment": "Strict flush-left, ragged-right",
+        "max_words_per_slide": 65
+      },
+      "color_ratio": "80% warm off-white (#F6F5F1), 15% deep ink (#111111), 5% Swiss red (#D92B2B)",
+      "rhythm_pattern": "Strong typographic scale shifts, hairline horizontal rules, full-bleed photo breaks"
+    },
+    {
+      "id": "ref-mckinsey-strategy",
+      "name": "Management Consulting Executive Deck",
+      "domain": "Corporate Strategy, Boardroom & Transformation",
+      "source": "Public McKinsey/BCG/Bain consulting deck conventions",
+      "license_note": "Analytical structure & information-design pattern reference.",
+      "mapped_design_system": "corporate-strategy",
+      "grid_analysis": {
+        "aspect": "16:9 with top action-title band + 2-3 MECE content columns + bottom source line",
+        "margins_pct": { "left": 4.5, "right": 4.5, "top": 6.7, "bottom": 6.0 },
+        "typical_zones_per_slide": "3-4 structured blocks",
+        "whitespace_ratio": "0.24 - 0.38"
+      },
+      "typography": {
+        "scale_ratio": "1.7x (20pt action title vs 12pt body)",
+        "title_rule": "Action title states the 'so-what' conclusion in <= 2 lines",
+        "max_words_per_slide": 110
+      },
+      "color_ratio": "78% white, 14% slate/navy, 8% single cobalt accent highlighting key chart series",
+      "rhythm_pattern": "Executive summary -> market sizing -> driver bridge -> strategic options matrix -> roadmap"
+    },
+    {
+      "id": "ref-ft-institutional",
+      "name": "Institutional Financial Research",
+      "domain": "Investment Banking, Macro & Equity Research",
+      "source": "Financial Times & Institutional Equity Research Report Standards",
+      "license_note": "Analytical layout & chart typography reference.",
+      "mapped_design_system": "financial-research",
+      "grid_analysis": {
+        "aspect": "16:9 dense dual-panel data spread",
+        "margins_pct": { "left": 4.1, "right": 4.1, "top": 6.4, "bottom": 6.0 },
+        "typical_zones_per_slide": "3-5 (headline, KPI strip, chart, table, footnote)",
+        "whitespace_ratio": "0.22 - 0.34"
+      },
+      "typography": {
+        "scale_ratio": "1.8x (21pt Georgia serif headline vs 11.5pt tabular body)",
+        "numeric_rule": "Right-aligned tabular figures with explicit units and period",
+        "max_words_per_slide": 120
+      },
+      "color_ratio": "80% warm ivory (#FFFBF5), 14% charcoal, 6% burgundy/deep navy",
+      "rhythm_pattern": "Thesis summary -> macro drivers -> P&L / valuation table -> sensitivity matrix -> catalysts/risks"
+    },
+    {
+      "id": "ref-monocle-editorial",
+      "name": "High-End Editorial Magazine",
+      "domain": "Brand Storytelling, Architecture & Cultural Essays",
+      "source": "Monocle / Kinfolk Editorial Print Spreads",
+      "license_note": "Analytical editorial layout reference.",
+      "mapped_design_system": "editorial-magazine",
+      "grid_analysis": {
+        "aspect": "16:9 asymmetric spread",
+        "margins_pct": { "left": 5.2, "right": 5.2, "top": 7.3, "bottom": 6.7 },
+        "typical_zones_per_slide": "2-3 (image crop + serif pull-quote or column)",
+        "whitespace_ratio": "0.34 - 0.50"
+      },
+      "typography": {
+        "scale_ratio": "2.0x (26pt serif title vs 13pt body)",
+        "max_words_per_slide": 75
+      },
+      "color_ratio": "80% warm paper (#FAF8F5), 14% charcoal, 6% terracotta/forest",
+      "rhythm_pattern": "Editorial cover -> full-bleed photo -> pull-quote spread -> two-column essay -> dossier"
+    }
+  ]
+}

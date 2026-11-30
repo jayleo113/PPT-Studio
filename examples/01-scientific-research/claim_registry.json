@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "project_id": "flashsparse-128k",
+  "claims": [
+    {
+      "claim_id": "C_FS_01",
+      "text": "128K Prefill latency reduced 3.4x vs Dense FlashAttention-2 (3420ms -> 1005ms)",
+      "status": "simulation",
+      "evidence_ids": ["E_SIM_H100_01"],
+      "dataset_id": "DS_FS_LATENCY",
+      "allowed_wording": "模拟基准显示",
+      "prohibited_implications": ["实测", "已上线", "线上灰度验证", "真实生产环境实测"],
+      "used_in_slides": ["S04", "S10"]
+    },
+    {
+      "claim_id": "C_FS_02",
+      "text": "RULER 128K score 85.9 vs Dense 86.2 (5 seeds, p=0.41)",
+      "status": "simulation",
+      "evidence_ids": ["E_SIM_RULER_01"],
+      "dataset_id": "DS_FS_ABLATION",
+      "allowed_wording": "模拟消融未见统计显著退化",
+      "prohibited_implications": ["精度无损", "绝对无损"],
+      "used_in_slides": ["S06", "S10"]
+    }
+  ]
+}

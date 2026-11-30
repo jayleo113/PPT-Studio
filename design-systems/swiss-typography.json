@@ -1,0 +1,69 @@
+{
+  "id": "swiss-typography",
+  "name": "Swiss Typography",
+  "category": "International Typographic Style",
+  "philosophy": "Josef Müller-Brockmann modular grid discipline: objective sans-serif typography, extreme scale contrast, flush-left ragged-right alignment, hairline dividers, and active asymmetrical whitespace.",
+  "palette": {
+    "background": "#F6F5F1",
+    "surface": "#ECEAE2",
+    "surface_alt": "#E2DFD5",
+    "text_primary": "#111111",
+    "text_secondary": "#3A3A38",
+    "text_muted": "#6E6D68",
+    "accent": "#D92B2B",
+    "accent_secondary": "#111111",
+    "highlight": "#D92B2B",
+    "border": "#111111",
+    "dark_band": "#111111"
+  },
+  "fonts": {
+    "heading": "Arial",
+    "body": "Arial",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 44,
+    "slideTitle": 24,
+    "sectionTitle": 36,
+    "subheading": 14,
+    "body": 12.5,
+    "caption": 9.5,
+    "kpi": 42,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.60,
+    "marginRight": 0.60,
+    "marginTop": 0.50,
+    "marginBottom": 0.45,
+    "colGutter": 0.24,
+    "rowGutter": 0.20
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.35,
+    "targetEmptyRatioMax": 0.55,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "minimal-hairline",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 3
+  },
+  "antiAiConstraints": [
+    "No centered body text",
+    "No rounded corners (rectRadius = 0)",
+    "No drop shadows or gradients",
+    "Maximum 1 chromatic accent color (#D92B2B) per slide"
+  ],
+  "layoutRhythm": [
+    "typographic-poster-cover",
+    "asymmetric-3-9-split",
+    "modular-4-col-index",
+    "full-bleed-photo-with-caption-strip",
+    "large-numeral-statement"
+  ]
+}

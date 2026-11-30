@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Project Manifest",
+  "type": "object",
+  "required": ["schema_version", "project_id", "mode", "quality_tier", "audience", "scenario", "language", "slide_range", "allow_web_research"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "mode": { "type": "string", "enum": ["autonomous", "source-grounded", "research-augmented", "revision", "template-adaptation"] },
+    "quality_tier": { "type": "string", "enum": ["fast", "standard", "premium"] },
+    "audience": { "type": "string" },
+    "scenario": { "type": "string" },
+    "language": { "type": "string" },
+    "slide_range": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+    "aspect_ratio": { "type": "string", "default": "16:9" },
+    "allow_web_research": { "type": "boolean" },
+    "input_files": { "type": "array", "items": { "type": "string" } },
+    "template_path": { "type": ["string", "null"] },
+    "design_system_id": { "type": "string" },
+    "motion_mode": { "type": "string", "enum": ["none", "restrained", "teaching_reveal", "keynote"] },
+    "defaults_applied": { "type": "array", "items": { "type": "string" } },
+    "content_hash": { "type": "string" }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT Studio Design System",
+  "type": "object",
+  "required": ["id", "name", "category", "philosophy", "palette", "fonts", "typeScale", "grid", "whitespace", "chartStyle", "antiAiConstraints", "layoutRhythm"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "category": { "type": "string" },
+    "philosophy": { "type": "string" },
+    "palette": {
+      "type": "object",
+      "required": ["background", "surface", "surface_alt", "text_primary", "text_secondary", "text_muted", "accent", "accent_secondary", "border"]
+    },
+    "fonts": {
+      "type": "object",
+      "required": ["heading", "body", "mono", "ea_fallback"]
+    },
+    "typeScale": { "type": "object" },
+    "grid": { "type": "object" },
+    "whitespace": { "type": "object" },
+    "chartStyle": { "type": "object" },
+    "antiAiConstraints": { "type": "array", "items": { "type": "string" } },
+    "layoutRhythm": { "type": "array", "items": { "type": "string" } }
+  }
+}

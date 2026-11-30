@@ -1,0 +1,70 @@
+{
+  "id": "financial-research",
+  "name": "Financial Research",
+  "category": "Investment Banking & Equity Research",
+  "philosophy": "FT / Institutional Research rigor: warm newsprint or crisp ivory canvas, tabular numeric precision, serif headlines paired with compact sans-serif tables, and muted burgundy/forest/slate accents.",
+  "palette": {
+    "background": "#FFFBF5",
+    "surface": "#F6EFE4",
+    "surface_alt": "#EAE0D0",
+    "text_primary": "#1A1918",
+    "text_secondary": "#44403C",
+    "text_muted": "#78716C",
+    "accent": "#991B1B",
+    "accent_secondary": "#1E3A5F",
+    "highlight": "#0F766E",
+    "border": "#D6CFC4",
+    "dark_band": "#1C1917"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 36,
+    "slideTitle": 21,
+    "sectionTitle": 28,
+    "subheading": 13,
+    "body": 11.5,
+    "caption": 8.5,
+    "kpi": 30,
+    "panelLabel": 10
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.55,
+    "marginRight": 0.55,
+    "marginTop": 0.48,
+    "marginBottom": 0.45,
+    "colGutter": 0.20,
+    "rowGutter": 0.14
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.22,
+    "targetEmptyRatioMax": 0.36,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "No neon or blue-purple gradients",
+    "Right-align all numerical table columns",
+    "Always specify currency/unit and time period in chart subtitles",
+    "No rounded icon-badge cards"
+  ],
+  "layoutRhythm": [
+    "research-note-cover",
+    "thesis-and-kpi-strip",
+    "dual-chart-macro-split",
+    "financial-table-with-callout",
+    "valuation-sensitivity-matrix",
+    "risk-catalyst-two-col"
+  ]
+}

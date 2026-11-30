@@ -1,0 +1,68 @@
+{
+  "id": "engineering-technical",
+  "name": "Engineering Technical",
+  "category": "Systems Architecture & Technical Review",
+  "philosophy": "Precision technical documentation aesthetic: cool neutral slate canvas, monospace technical labels, crisp 1px structural rules, native vector architecture diagrams, and zero marketing fluff.",
+  "palette": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "surface_alt": "#E2E8F0",
+    "text_primary": "#0F172A",
+    "text_secondary": "#334155",
+    "text_muted": "#64748B",
+    "accent": "#0284C7",
+    "accent_secondary": "#059669",
+    "highlight": "#D97706",
+    "border": "#CBD5E1",
+    "dark_band": "#0F172A"
+  },
+  "fonts": {
+    "heading": "Segoe UI",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 36,
+    "slideTitle": 22,
+    "sectionTitle": 28,
+    "subheading": 14,
+    "body": 12.5,
+    "caption": 9.5,
+    "kpi": 32,
+    "panelLabel": 10.5
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.60,
+    "marginRight": 0.60,
+    "marginTop": 0.50,
+    "marginBottom": 0.45,
+    "colGutter": 0.22,
+    "rowGutter": 0.18
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.26,
+    "targetEmptyRatioMax": 0.42,
+    "maxBulletsPerZone": 5
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "Never use AI-generated images for architecture diagrams or code/formulas",
+    "Use native editable shapes or precise SVG/matplotlib diagrams",
+    "No neon cyberpunk glow or dark-purple gradients"
+  ],
+  "layoutRhythm": [
+    "spec-sheet-cover",
+    "architecture-diagram-full",
+    "tradeoff-comparison-table",
+    "benchmark-chart-and-analysis",
+    "pipeline-sequence-flow"
+  ]
+}

@@ -1,0 +1,17 @@
+name: ppt-studio-thinking-workflow
+version: "4.0"
+philosophy: "Guide the model's reasoning order rather than constraining layout with rigid schemas."
+stages:
+  - id: clarify_thesis_and_facts
+    ask: "Who is watching, what should they remember or decide, and which numbers are verified vs. simulated?"
+  - id: design_title_arc
+    ask: "Read only the slide titles in order: does the story flow cleanly with one question per slide?"
+  - id: choose_visual_expression
+    ask: "What visual form fits each slide's relationship—freeform SVG->DrawingML, photography/3D hero, scientific plot, or native editable chart?"
+  - id: render_and_inspect
+    ask: "Open the real PowerPoint COM 1080p renders and look with your own eyes: is there dead whitespace, cramped text, or weak visual hierarchy?"
+  - id: verify_floor
+    checks:
+      - "PowerPoint COM BoundHeight overflow == 0"
+      - "No unverified numbers disguised as measurements"
+      - "Primary text and key structures remain natively editable"

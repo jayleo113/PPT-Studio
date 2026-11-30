@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "ai-datacenter-2026",
+  "datasets": [
+    {
+      "dataset_id": "DS_HYPERSCALER_CAPEX",
+      "title": "Big-4 Hyperscaler CapEx Trajectory ($B, Midpoint Guidance)",
+      "source_id": "SRC_HYPERSCALER_CAPEX",
+      "labels": ["2024", "2025", "2026E Guidance"],
+      "series": [
+        {"name": "Amazon (AWS)", "values": [78, 128, 220]},
+        {"name": "Alphabet (Google)", "values": [52, 91, 200]},
+        {"name": "Microsoft", "values": [58, 74, 180]},
+        {"name": "Meta", "values": [39, 69, 140]}
+      ]
+    },
+    {
+      "dataset_id": "DS_IEA_POWER",
+      "title": "Global Data Center Electricity Consumption (TWh, IEA Base Case)",
+      "source_id": "SRC_IEA_2025",
+      "labels": ["2024", "2026E", "2030E"],
+      "series": [
+        {"name": "Electricity Demand (TWh)", "unit": "TWh", "values": [415, 500, 945]},
+        {"name": "Share of Global Electricity (%)", "unit": "%", "values": [1.5, 1.8, 3.0]}
+      ]
+    },
+    {
+      "dataset_id": "DS_COOLING_ARCH",
+      "title": "Rack Density & PUE by Cooling Generation",
+      "source_id": "SRC_GB200_SPEC",
+      "rows": [
+        ["Architecture", "Max Rack Density", "Typical PUE", "Hardware Era"],
+        ["Legacy Air Cooling", "5 – 10 kW", "1.50 – 1.60", "Traditional Enterprise"],
+        ["High-End Air (H100)", "Up to 40 kW", "1.35 – 1.45", "Air-Cooled AI Pods"],
+        ["Direct Liquid Cooling (DLC)", "120 – 132 kW", "1.10 – 1.20", "NVIDIA GB200 NVL72 (1,200W/chip)"]
+      ]
+    }
+  ]
+}

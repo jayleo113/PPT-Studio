@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "aura-studio-one",
+  "entities": [
+    {
+      "entity_id": "ENT_AURA_STUDIO_ONE",
+      "name": "AURA STUDIO ONE",
+      "kind": "desktop_workstation_concept",
+      "specs": {
+        "width_mm": 168,
+        "depth_mm": 168,
+        "height_mm": 135,
+        "volume_l": 3.8,
+        "fan_diameter_mm": 140,
+        "sustained_power_w": 420,
+        "acoustic_dba": 19,
+        "thunderbolt5_ports": 5,
+        "ten_gbe_ports": 2,
+        "sd_slots": 1,
+        "material": "6061-T6 anodized aluminum"
+      },
+      "visual_anchors": [
+        "matte space-black unibody cube",
+        "chamfered top edge",
+        "single pinpoint ice-blue front LED",
+        "recessed perforated base intake"
+      ],
+      "constraints": [
+        "fan_diameter_mm must be < width_mm (140mm fits inside 168mm chassis)",
+        "thunderbolt5_ports must equal 5 across rear_io_v2.jpg and slide copy"
+      ]
+    }
+  ]
+}

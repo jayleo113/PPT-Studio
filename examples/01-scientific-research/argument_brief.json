@@ -1,0 +1,10 @@
+{
+  "deck_type": "scientific-research",
+  "audience": "系统与机器学习研究评审委员会、推理引擎架构师",
+  "core_decision_or_takeaway": "在 128K 上下文模拟基准下，动态块级稀疏注意力可将 Prefill 延迟降低 3.4×，同时 RULER 128K 得分为 85.9（稠密基线 86.2，5 组种子 p = 0.41）；序列 <8K 或高熵检索需回退稠密路径。",
+  "supporting_pillars": [
+    "瓶颈定位：128K Dense Decode 算术强度仅 18.4 FLOP/B，且 82.3% KV 块权重 < 1e-4",
+    "机制设计：64-token 块摘要 + SRAM 内 Top-k 路由掩码跳过 82% HBM 读取",
+    "模拟实验与边界：H100 Roofline 算术强度升至 165 FLOP/B，Top-k 18% 取得 85.9 分，明确 <8K 与高熵回退条件"
+  ]
+}

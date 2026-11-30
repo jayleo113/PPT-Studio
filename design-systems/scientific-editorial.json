@@ -1,0 +1,70 @@
+{
+  "id": "scientific-editorial",
+  "name": "Scientific Editorial",
+  "category": "Research & Journal Presentation",
+  "philosophy": "Inspired by Nature and Science figure standards: crisp white paper canvas, hairline rules, restrained clinical accents, strict evidence-first hierarchy, and zero decorative clutter.",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_alt": "#EEF2F6",
+    "text_primary": "#0F172A",
+    "text_secondary": "#334155",
+    "text_muted": "#64748B",
+    "accent": "#0F4C81",
+    "accent_secondary": "#B45309",
+    "highlight": "#0D9488",
+    "border": "#CBD5E1",
+    "dark_band": "#0F172A"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Arial",
+    "mono": "Consolas",
+    "ea_fallback": "Noto Sans SC"
+  },
+  "typeScale": {
+    "coverTitle": 36,
+    "slideTitle": 22,
+    "sectionTitle": 28,
+    "subheading": 14,
+    "body": 12.5,
+    "caption": 9.5,
+    "kpi": 34,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.65,
+    "marginRight": 0.65,
+    "marginTop": 0.55,
+    "marginBottom": 0.48,
+    "colGutter": 0.22,
+    "rowGutter": 0.16
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.28,
+    "targetEmptyRatioMax": 0.45,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "No rounded shadow cards",
+    "No gradient backgrounds",
+    "No decorative icons next to headings",
+    "Every figure must include panel label (a, b, c) or explicit unit/source caption"
+  ],
+  "layoutRhythm": [
+    "editorial-cover",
+    "two-column-figure-left",
+    "full-width-evidence-table",
+    "asymmetric-split-7-5",
+    "multi-panel-comparison",
+    "synthesis-takeaway"
+  ]
+}

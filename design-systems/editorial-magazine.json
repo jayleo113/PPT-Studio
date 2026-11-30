@@ -1,0 +1,68 @@
+{
+  "id": "editorial-magazine",
+  "name": "Editorial Magazine",
+  "category": "High-End Print & Cultural Editorial",
+  "philosophy": "Monocle/Kinfolk editorial rhythm: warm paper tones, classic serif display paired with humanist sans body, asymmetrical pull-quotes, full-bleed photography, and deliberate pacing.",
+  "palette": {
+    "background": "#FAF8F5",
+    "surface": "#F1ECE4",
+    "surface_alt": "#E5DDD0",
+    "text_primary": "#1C1B18",
+    "text_secondary": "#4A4740",
+    "text_muted": "#7D786E",
+    "accent": "#9A3412",
+    "accent_secondary": "#2D4F48",
+    "highlight": "#B45309",
+    "border": "#D4CCC0",
+    "dark_band": "#1C1B18"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Noto Sans SC"
+  },
+  "typeScale": {
+    "coverTitle": 42,
+    "slideTitle": 26,
+    "sectionTitle": 34,
+    "subheading": 15,
+    "body": 13,
+    "caption": 9.5,
+    "kpi": 38,
+    "panelLabel": 10.5
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.70,
+    "marginRight": 0.70,
+    "marginTop": 0.55,
+    "marginBottom": 0.50,
+    "colGutter": 0.25,
+    "rowGutter": 0.20
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.34,
+    "targetEmptyRatioMax": 0.52,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 3
+  },
+  "antiAiConstraints": [
+    "No corporate blue/purple palettes",
+    "No uniform 3-card grids",
+    "Use pull-quotes and asymmetric image crops for narrative pacing"
+  ],
+  "layoutRhythm": [
+    "magazine-cover-split",
+    "pull-quote-and-column",
+    "full-bleed-photo-caption",
+    "editorial-2col-essay",
+    "dossier-data-spread"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "apple-minimalism",
+  "name": "Apple Minimalism",
+  "category": "Product Launch Keynote",
+  "philosophy": "Keynote stage craft: dramatic dark/light contrast shifts, singular hero focal point per slide, razor-sharp display typography, generous breathing room, and product-first visual storytelling.",
+  "palette": {
+    "background": "#0A0A0C",
+    "surface": "#16161A",
+    "surface_alt": "#222228",
+    "text_primary": "#F5F5F7",
+    "text_secondary": "#A1A1A6",
+    "text_muted": "#6E6E73",
+    "accent": "#2997FF",
+    "accent_secondary": "#30D158",
+    "highlight": "#FF9F0A",
+    "border": "#2C2C32",
+    "dark_band": "#000000"
+  },
+  "fonts": {
+    "heading": "Segoe UI",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Microsoft YaHei UI"
+  },
+  "typeScale": {
+    "coverTitle": 52,
+    "slideTitle": 32,
+    "sectionTitle": 44,
+    "subheading": 18,
+    "body": 15,
+    "caption": 10.5,
+    "kpi": 56,
+    "panelLabel": 12
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.80,
+    "marginRight": 0.80,
+    "marginTop": 0.65,
+    "marginBottom": 0.60,
+    "colGutter": 0.28,
+    "rowGutter": 0.24
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.42,
+    "targetEmptyRatioMax": 0.68,
+    "maxBulletsPerZone": 3
+  },
+  "chartStyle": {
+    "gridlines": "none",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 2
+  },
+  "antiAiConstraints": [
+    "No multi-paragraph walls of text",
+    "No SaaS dashboard card grids",
+    "No generic stock illustrations",
+    "One primary focal point per slide; alternate dark and light stage slides intentionally"
+  ],
+  "layoutRhythm": [
+    "hero-statement-dark",
+    "full-bleed-product-visual",
+    "big-numeral-benchmark",
+    "asymmetric-spec-showcase",
+    "light-mode-architecture-break",
+    "closing-availability-slate"
+  ]
+}

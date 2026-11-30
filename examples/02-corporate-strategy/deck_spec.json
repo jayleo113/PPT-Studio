@@ -1,0 +1,920 @@
+{
+  "meta": {
+    "title": "Industrial Software Global Expansion 2026-2030",
+    "author": "PPT-Studio"
+  },
+  "slides": [
+    {
+      "background": "dark_band",
+      "notes": "本次董事会汇报核心议题：申请 $12M 出海专项预算（两期各 $6M），确立东南亚直营+欧洲 SI 生态双轨路线，并在第 6 个月设置严格复核门控。",
+      "elements": [
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 5.85,
+          "w": 13.333,
+          "h": 1.65,
+          "fill": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 1.15,
+          "w": 11.0,
+          "h": 0.4,
+          "text": "BOARD STRATEGY DECISION BRIEFING  |  Q4 2026",
+          "fontRole": "mono",
+          "fontSize": 10.5,
+          "bold": true,
+          "color": "#93C5FD"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 1.85,
+          "w": 11.4,
+          "h": 1.6,
+          "text": "董事会决策案：2026–2030 工业软件出海战略与 $12M 预算",
+          "fontRole": "heading",
+          "fontSize": 33,
+          "bold": true,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 3.7,
+          "w": 10.8,
+          "h": 0.85,
+          "text": "建议先东盟直营、后欧洲生态切入；首期拨付 $6M 启动新加坡总部，M6 达标后解锁二期 $6M",
+          "fontRole": "body",
+          "fontSize": 15,
+          "color": "#CBD5E1"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 6.35,
+          "w": 11.5,
+          "h": 0.5,
+          "text": "战略规划部提请审议  ·  目标：2029E 海外 ARR 达 $42.0M，M24 实现单季现金流打平",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "中资新能源与电子制造 2026–2030 年在泰越印尼新增投资超 $48B，带来确定性 MES 增量。先做东盟灯塔回笼现金，再于 M13 启动法兰克福合规中心。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "执行摘要：先东盟、后欧洲，首期投入 $12M 并在 M6 复核",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 1.45,
+          "w": 3.75,
+          "h": 0.45,
+          "text": "01  路线选择：先东盟后欧洲",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 2.0,
+          "w": 3.75,
+          "h": 4.2,
+          "text": "M1–M12 聚焦泰国/越南中资新建工厂（决策周期 4–6 个月）；M13 起借本地 SI 切入德语区电池与汽车一级供应商。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        },
+        {
+          "type": "line",
+          "x": 4.6,
+          "y": 1.45,
+          "w": 0.01,
+          "h": 4.7,
+          "color": "border",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 4.85,
+          "y": 1.45,
+          "w": 3.75,
+          "h": 0.45,
+          "text": "02  资金用途：$12M 分两期",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 4.85,
+          "y": 2.0,
+          "w": 3.75,
+          "h": 4.2,
+          "text": "一期 $6M 用于设立新加坡总部、招聘 12 名双语交付 SE 及部署东盟云集群；二期 $6M 专项用于欧洲 GDPR 审计与 SI 生态。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        },
+        {
+          "type": "line",
+          "x": 8.85,
+          "y": 1.45,
+          "w": 0.01,
+          "h": 4.7,
+          "color": "border",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 9.1,
+          "y": 1.45,
+          "w": 3.65,
+          "h": 0.45,
+          "text": "03  复核门控：M6 硬性验收",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 9.1,
+          "y": 2.0,
+          "w": 3.65,
+          "h": 4.2,
+          "text": "M6 须达成 6 家灯塔工厂签约、交付周期 <=14 周且客户 NPS >=50，方解锁二期 $6M；目标 M24 单季打平，2029E ARR 达 $42.0M。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 6.88,
+          "w": 12.1,
+          "h": 0.35,
+          "text": "Source: Internal Strategy Model calibrated to Gartner 2026 Industrial Software Forecast.",
+          "fontRole": "body",
+          "fontSize": 9,
+          "color": "text_muted"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "图表已显示 2026E–2030E 东盟与欧洲具体 SAM 金额，正文不再复述柱状图逐年数值，而是解释为什么东盟是首年直营主战场。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "东盟离散制造 MES 增速 18.6%，提供最快切入窗口",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "chart",
+          "chartType": "bar",
+          "title": "Serviceable Addressable Market by Region (USD Millions)",
+          "x": 0.6,
+          "y": 1.4,
+          "w": 7.6,
+          "h": 4.9,
+          "labels": [
+            "2026E",
+            "2027E",
+            "2028E",
+            "2029E",
+            "2030E"
+          ],
+          "series": [
+            {
+              "name": "ASEAN (TH/VN/ID/MY)",
+              "values": [
+                420,
+                510,
+                615,
+                730,
+                860
+              ]
+            },
+            {
+              "name": "Western & Central Europe",
+              "values": [
+                980,
+                1060,
+                1145,
+                1230,
+                1320
+              ]
+            }
+          ],
+          "colors": [
+            "accent",
+            "accent_secondary"
+          ]
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 8.5,
+          "y": 1.4,
+          "w": 4.2,
+          "h": 4.9,
+          "fill": "surface",
+          "line": "border",
+          "lineWidth": 0.8
+        },
+        {
+          "type": "text",
+          "x": 8.75,
+          "y": 1.65,
+          "w": 3.7,
+          "h": 0.4,
+          "text": "为何先东盟、后欧洲",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "text",
+          "x": 8.75,
+          "y": 2.2,
+          "w": 3.7,
+          "h": 3.8,
+          "text": "• 东盟窗口期短：中资新建厂沿用国内 MES 标准，客单价 $180K–$350K，4–6 个月即可签约。\n\n• 欧洲门槛前置：盘子虽大但受 GDPR 与 NIS2 合规约束，需 12 个月完成主权云与本地 SI 绑定后再放量。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "右表已列出 TCO、上线周期与工艺模板数量，右侧正文聚焦竞争卡位结论：不参与低端价格战，锁定中大型出海工厂 74% 订阅毛利。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "10–14 周交付与 42 套工艺包形成 40%–50% TCO 优势",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "image",
+          "path": "assets/fig_positioning_matrix.png",
+          "x": 0.6,
+          "y": 1.4,
+          "w": 6.4,
+          "h": 4.6,
+          "sizing": {
+            "type": "contain",
+            "w": 6.4,
+            "h": 4.6
+          }
+        },
+        {
+          "type": "table",
+          "x": 7.25,
+          "y": 1.5,
+          "w": 5.45,
+          "colW": [
+            1.85,
+            1.8,
+            1.8
+          ],
+          "zebraFill": "surface",
+          "rows": [
+            [
+              "Dimension",
+              "Our Solution",
+              "Tier-1 Global"
+            ],
+            [
+              "3-Yr TCO",
+              "$260K",
+              "$540K–$780K"
+            ],
+            [
+              "Go-Live",
+              "10–14 Weeks",
+              "28–40 Weeks"
+            ],
+            [
+              "EV/3C Pack",
+              "42 Templates",
+              "15 Generic"
+            ],
+            [
+              "CN/EN/TH/DE",
+              "Native Unified",
+              "Strong"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 7.25,
+          "y": 4.85,
+          "w": 5.45,
+          "h": 1.2,
+          "text": "卡位策略：避开本土低价离散外包，以“12 周交付承诺 + 预置 EV/3C 工艺包”切入中大型出海产线，守住 74% 软件订阅毛利率。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "基于 84 位中资出海及海外厂长访谈。快速上线（82%）与良率追溯（76%）排名前二，直接决定产品研发侧的三项本地化优先投入。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "海外工厂最紧迫需求为快速上线（82%）与良率追溯（76%）",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "chart",
+          "chartType": "bar",
+          "barDir": "bar",
+          "title": "Top Procurement Drivers (% of Surveyed Plant Directors, n=84)",
+          "x": 0.6,
+          "y": 1.45,
+          "w": 7.5,
+          "h": 4.8,
+          "labels": [
+            "Local Support",
+            "ERP Sync",
+            "Compliance",
+            "Yield Trace",
+            "Fast Go-Live"
+          ],
+          "series": [
+            {
+              "name": "Cited as Top-2 Priority (%)",
+              "values": [
+                54,
+                61,
+                68,
+                76,
+                82
+              ]
+            }
+          ],
+          "colors": [
+            "accent"
+          ]
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 1.55,
+          "w": 4.25,
+          "h": 0.45,
+          "text": "产品本地化三项硬动作",
+          "fontRole": "heading",
+          "fontSize": 14.5,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 2.1,
+          "w": 4.25,
+          "h": 4.0,
+          "text": "1. 发布泰/越/德三语产线工位包，支持零代码切换。\n\n2. 上线主数据联邦架构：敏感工艺留存本地，KPI 实时回传中国总部。\n\n3. 建立 7×24 远程诊断中心 + 合作 SI 4 小时现场响应。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "lineSpacing": 1.38,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "Track A（东盟）采用直营+总部框架跟随，CAC 回收期 7.5 个月；Track B（欧洲）采用法兰克福合规枢纽+4 家本地 SI 分成，让利 25% 实施费换取高毛利订阅。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "双轨 GTM：M1 设立新加坡直营中心，M13 启动法兰克福合规",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "image",
+          "path": "assets/fig_geo_expansion_map.png",
+          "x": 0.6,
+          "y": 1.4,
+          "w": 7.6,
+          "h": 4.6,
+          "sizing": {
+            "type": "contain",
+            "w": 7.6,
+            "h": 4.6
+          }
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 1.45,
+          "w": 4.25,
+          "h": 0.4,
+          "text": "Track A：启动泰国与越南灯塔交付",
+          "fontRole": "heading",
+          "fontSize": 13.5,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 1.9,
+          "w": 4.25,
+          "h": 1.65,
+          "text": "M1 设立新加坡区域总部，跟随国内 Top 30 客户海外建厂签单，10 周驻场交付，CAC 回收期 7.5 个月。",
+          "fontRole": "body",
+          "fontSize": 11.5,
+          "lineSpacing": 1.35,
+          "color": "text_secondary"
+        },
+        {
+          "type": "line",
+          "x": 8.45,
+          "y": 3.7,
+          "w": 4.25,
+          "h": 0,
+          "color": "border",
+          "width": 0.8
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 3.9,
+          "w": 4.25,
+          "h": 0.4,
+          "text": "Track B：欧洲主权云与 SI 生态",
+          "fontRole": "heading",
+          "fontSize": 13.5,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 8.45,
+          "y": 4.35,
+          "w": 4.25,
+          "h": 1.65,
+          "text": "M13 启动法兰克福合规枢纽，签约 4 家德语区自动化 SI（让利 25% 实施费，锁定纯软件订阅）。",
+          "fontRole": "body",
+          "fontSize": 11.5,
+          "lineSpacing": 1.35,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "口径对齐说明：2026 基数 $4.5M + 东盟灯塔 $11.5M + 东盟扩建 $16.0M + 欧洲 SI $12.5M - 流失/汇率调整 $2.5M = 2029E 期末 ARR $42.0M。其中东盟合计 $27.5M，占期末 ARR $42.0M 的 65.5%，占净增量 $37.5M 的 73.3%。本页瀑布图采用原生 PowerPoint 堆叠柱状图构建，双击即可编辑底层数据。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "2029E 海外 ARR 达 $42.0M，东盟占期末盘子 65.5%",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "chart",
+          "chartType": "waterfall",
+          "title": "2026–2029E Overseas ARR Bridge ($M) [Native Editable]",
+          "x": 0.6,
+          "y": 1.4,
+          "w": 7.6,
+          "h": 4.8,
+          "labels": [
+            "2026 Base",
+            "ASEAN L1",
+            "ASEAN Scale",
+            "EU SI",
+            "Churn/FX",
+            "2029E ARR"
+          ],
+          "baseValues": [
+            0.0,
+            4.5,
+            16.0,
+            32.0,
+            42.0,
+            0.0
+          ],
+          "positiveValues": [
+            0.0,
+            11.5,
+            16.0,
+            12.5,
+            0.0,
+            0.0
+          ],
+          "negativeValues": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          "totalValues": [
+            4.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            42.0
+          ],
+          "posLabel": "Expansion (+$M)",
+          "negLabel": "Churn/FX (-$M)",
+          "totalLabel": "Base / Ending ARR"
+        },
+        {
+          "type": "text",
+          "x": 8.65,
+          "y": 1.5,
+          "w": 4.0,
+          "h": 0.85,
+          "text": "65.5%",
+          "fontRole": "mono",
+          "fontSize": 34,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 8.65,
+          "y": 2.35,
+          "w": 4.0,
+          "h": 0.85,
+          "text": "东盟贡献 $27.5M，占 2029E 期末 ARR（$42.0M）的 65.5%（占净增量的 73.3%）",
+          "fontRole": "body",
+          "fontSize": 11.5,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 8.65,
+          "y": 3.4,
+          "w": 4.0,
+          "h": 0.85,
+          "text": "74% / 118%",
+          "fontRole": "mono",
+          "fontSize": 30,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 8.65,
+          "y": 4.25,
+          "w": 4.0,
+          "h": 0.75,
+          "text": "稳态软件订阅毛利率 74%，老客户净收入留存率（NDR）118%",
+          "fontRole": "body",
+          "fontSize": 11.5,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 8.65,
+          "y": 5.25,
+          "w": 4.0,
+          "h": 0.75,
+          "text": "M24 实现海外单季现金流打平",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "text_primary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "针对欧洲 GDPR 数据主权、海外双语 OT/MES 人才紧缺、东南亚回款周期及 SI 算法防泄露四项主要风险，均设置可审计的工程与商务前置措施。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "四项核心风险：GDPR 数据主权与双语交付通过前置节点缓释",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "table",
+          "x": 0.6,
+          "y": 1.45,
+          "w": 12.1,
+          "colW": [
+            2.6,
+            1.4,
+            3.8,
+            4.3
+          ],
+          "zebraFill": "surface",
+          "rows": [
+            [
+              "Risk Category",
+              "Severity",
+              "Impact Description",
+              "Mitigation Action"
+            ],
+            [
+              "Data Residency / GDPR",
+              "High",
+              "EU customers block cross-border telemetry",
+              "Deploy sovereign AWS Frankfurt / Azure SG nodes"
+            ],
+            [
+              "Delivery Talent Shortage",
+              "High",
+              "Bilingual OT/MES engineers scarce",
+              "Hire 12 local SEs + standardized remote commissioning"
+            ],
+            [
+              "FX & Payment Terms",
+              "Medium",
+              "Extended DSO in ASEAN projects",
+              "USD/EUR milestone billing + 40% upfront"
+            ],
+            [
+              "IP Leakage via SI",
+              "Medium",
+              "Core algorithms exposed to partners",
+              "Containerized runtime + license server"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 5.35,
+          "w": 12.1,
+          "h": 0.9,
+          "text": "风控底线：设立月度出海风控委员会，GDPR 审计未通过前严禁欧洲产线原始数据回传境内服务器。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "M6 阶段门控直接对应董事会第二期 $6M 资金的解锁条件：必须同时满足 6 家灯塔工厂签约、交付周期 <=14 周及客户 NPS >=50。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.42,
+          "w": 12.1,
+          "h": 0.65,
+          "text": "18 个月三阶段落地里程碑与 M6 阶段门控条件",
+          "fontRole": "heading",
+          "fontSize": 20,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "line",
+          "x": 0.6,
+          "y": 1.1,
+          "w": 12.1,
+          "h": 0,
+          "color": "accent",
+          "width": 1.5
+        },
+        {
+          "type": "table",
+          "x": 0.6,
+          "y": 1.5,
+          "w": 12.1,
+          "colW": [
+            2.2,
+            3.3,
+            3.3,
+            3.3
+          ],
+          "zebraFill": "surface",
+          "rows": [
+            [
+              "Horizon",
+              "Phase 1 (M1–M6): Foundation",
+              "Phase 2 (M7–M12): Scale ASEAN",
+              "Phase 3 (M13–M18): Europe Entry"
+            ],
+            [
+              "Organization",
+              "Open Singapore HQ; hire 12 SEs",
+              "Establish Bangkok & Hanoi offices",
+              "Launch Frankfurt compliance hub"
+            ],
+            [
+              "Product",
+              "Multi-lang UI + SG cloud cluster",
+              "Low-code line configurator v2",
+              "ISO 27001 / GDPR full audit"
+            ],
+            [
+              "Commercial",
+              "Sign 6 lighthouse CN-overseas plants",
+              "Reach 22 live plants ($9.5M ARR)",
+              "Sign 2 Tier-1 EU SI partnerships"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 5.15,
+          "w": 12.1,
+          "h": 0.9,
+          "text": "二期拨款门控（M6 复核）：须达成 6 家灯塔工厂签约、交付周期 <= 14 周且客户 NPS >= 50，方解锁二期 $6M 欧洲投入。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "dark_band",
+      "notes": "董事会表决通过后，财务部于 10 个工作日内拨付首期 $6M 至新加坡实体，战略部于 M6 提交灯塔验收审计报告以申请二期 $6M。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 1.0,
+          "w": 11.5,
+          "h": 0.45,
+          "text": "BOARD RESOLUTION FOR APPROVAL",
+          "fontRole": "mono",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#93C5FD"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 1.6,
+          "w": 11.5,
+          "h": 1.15,
+          "text": "提请董事会批准 $12M 分期拨款与新加坡实体设立",
+          "fontRole": "heading",
+          "fontSize": 27,
+          "bold": true,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "line",
+          "x": 0.8,
+          "y": 2.85,
+          "w": 11.5,
+          "h": 0,
+          "color": "#334155",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 3.25,
+          "w": 11.5,
+          "h": 2.8,
+          "text": "1. 预算授权：批准 2027 财年 $12M 出海专项预算，首期立即拨付 $6M 启动东盟直营与新加坡集群。\n2. 组织授权：批准新加坡区域总部独立薪酬包及海外交付激励池（按新增 ARR 的 4% 计提）。\n3. 二期门控：M6 经审计确认 6 家灯塔签约、交付 <=14 周且 NPS >=50 后，自动解锁二期 $6M。",
+          "fontRole": "body",
+          "fontSize": 14.5,
+          "lineSpacing": 1.48,
+          "color": "#E2E8F0"
+        }
+      ]
+    }
+  ]
+}

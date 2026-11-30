@@ -1,0 +1,802 @@
+{
+  "meta": {
+    "title": "Aura Studio One Product Keynote",
+    "author": "PPT-Studio"
+  },
+  "slides": [
+    {
+      "background": "background",
+      "notes": "开场用 3 秒建立核心记忆点：AURA STUDIO ONE 是一款 168mm 见方、在 420W 满载下依然保持静音的桌面级工作站。",
+      "elements": [
+        {
+          "type": "image",
+          "path": "assets/hero_workstation_v2.jpg",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 13.333,
+          "h": 7.5,
+          "sizing": {
+            "type": "cover",
+            "w": 13.333,
+            "h": 7.5
+          }
+        },
+        {
+          "type": "text",
+          "x": 1.0,
+          "y": 0.55,
+          "w": 11.333,
+          "h": 0.42,
+          "text": "AURA STUDIO ONE",
+          "fontRole": "mono",
+          "fontSize": 13,
+          "bold": true,
+          "color": "accent",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.0,
+          "y": 1.02,
+          "w": 11.333,
+          "h": 0.9,
+          "text": "AURA STUDIO ONE：静默之中，算力澎湃",
+          "fontRole": "heading",
+          "fontSize": 38,
+          "bold": true,
+          "color": "text_primary",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.0,
+          "y": 6.82,
+          "w": 11.333,
+          "h": 0.38,
+          "text": "概念工业设计  ·  168 × 168 × 135 mm 6061-T6 一体 CNC 铝制机身",
+          "fontRole": "mono",
+          "fontSize": 10.5,
+          "color": "#8E8E93",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "直击高端工作站用户痛点：跑本地大模型或 8K 渲染时，传统多风扇塔式机箱噪音常突破 45 dBA，严重干扰思考与录音监听。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 1.2,
+          "y": 2.1,
+          "w": 10.9,
+          "h": 1.5,
+          "text": "性能不该以风扇噪音为代价",
+          "fontRole": "heading",
+          "fontSize": 46,
+          "bold": true,
+          "color": "text_primary",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 2.0,
+          "y": 3.9,
+          "w": 9.3,
+          "h": 1.2,
+          "text": "我们重新设计了工作站的每一寸风道与均热板，\n让 420W 持续算力安静隐入你的创作桌面。",
+          "fontRole": "body",
+          "fontSize": 18,
+          "lineSpacing": 1.45,
+          "color": "text_secondary",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "测试条件：25°C 恒温消声室，距离机身正面 50cm，连续运行 60 分钟 420W 满载压力测试，实测声压级稳定在 19 dBA。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 1.0,
+          "y": 0.8,
+          "w": 11.333,
+          "h": 0.68,
+          "text": "满载 420W 仅 19 dBA，低于深夜图书馆底噪",
+          "fontRole": "heading",
+          "fontSize": 26,
+          "bold": true,
+          "color": "text_primary",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.0,
+          "y": 1.95,
+          "w": 11.333,
+          "h": 1.6,
+          "text": "19 dBA",
+          "fontRole": "heading",
+          "fontSize": 76,
+          "bold": true,
+          "color": "accent",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.8,
+          "y": 3.9,
+          "w": 9.7,
+          "h": 1.1,
+          "text": "较上一代 48 dBA 塔式工作站降低 29 dB，\n即便近场录音与母带监听也几乎不可闻。",
+          "fontRole": "body",
+          "fontSize": 18,
+          "lineSpacing": 1.4,
+          "color": "text_secondary",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.8,
+          "y": 5.65,
+          "w": 9.7,
+          "h": 0.6,
+          "text": "测试条件：25°C 环境  ·  50cm 正面距离  ·  420W 连续满载 60 分钟",
+          "fontRole": "mono",
+          "fontSize": 12.5,
+          "color": "accent_secondary",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "background": "#FFFFFF",
+      "notes": "概念结构说明：168×168 mm 机身内采用 140mm 低转速磁悬浮轴流扇（物理适配 168mm 腔体壁厚），顶部为铜镍双腔体均热板；本图属概念热力学示意，非实测工程剖面。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.75,
+          "y": 0.5,
+          "w": 11.8,
+          "h": 0.72,
+          "text": "双腔体 3D 均热板与 140mm 层流风道",
+          "fontRole": "heading",
+          "fontSize": 28,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "image",
+          "path": "assets/thermal_cutaway_v2.jpg",
+          "x": 0.55,
+          "y": 1.45,
+          "w": 7.8,
+          "h": 4.35,
+          "sizing": {
+            "type": "contain",
+            "w": 7.8,
+            "h": 4.35
+          }
+        },
+        {
+          "type": "line",
+          "x": 8.45,
+          "y": 2.1,
+          "w": 0.45,
+          "h": 0,
+          "color": "#0066CC",
+          "width": 1.5
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 1.75,
+          "w": 3.7,
+          "h": 0.4,
+          "text": "01  双腔体铜镍 3D 均热板",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 2.15,
+          "w": 3.7,
+          "h": 0.65,
+          "text": "高密度微鳍片迅速均摊 420W 核心热流。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "#6E6E73"
+        },
+        {
+          "type": "line",
+          "x": 8.45,
+          "y": 3.45,
+          "w": 0.45,
+          "h": 0,
+          "color": "#0066CC",
+          "width": 1.5
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 3.1,
+          "w": 3.7,
+          "h": 0.4,
+          "text": "02  140mm 零湍流层流风道",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 3.5,
+          "w": 3.7,
+          "h": 0.65,
+          "text": "140mm 磁悬浮扇适配 168mm 机身，消除高频风噪。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "#6E6E73"
+        },
+        {
+          "type": "line",
+          "x": 8.45,
+          "y": 4.8,
+          "w": 0.45,
+          "h": 0,
+          "color": "#0066CC",
+          "width": 1.5
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 4.45,
+          "w": 3.7,
+          "h": 0.4,
+          "text": "03  统一 SoC + 192GB HBM3e",
+          "fontRole": "heading",
+          "fontSize": 14,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 4.85,
+          "w": 3.7,
+          "h": 0.65,
+          "text": "短距垂直供电与散热直触，消除局部热点。",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "#6E6E73"
+        },
+        {
+          "type": "text",
+          "x": 0.75,
+          "y": 6.45,
+          "w": 11.8,
+          "h": 0.45,
+          "text": "概念结构渲染图（非实测工程图）：展示三层垂直热力学概念布局（标注为原生可编辑文本框）。",
+          "fontRole": "body",
+          "fontSize": 11,
+          "color": "#86868B"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "4 项核心创作负载对比上代塔式工作站提速 2.6× 至 3.4×，核心驱动力来自 192GB HBM3e 统一内存与 800 GB/s 内存带宽。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 0.6,
+          "w": 11.6,
+          "h": 0.75,
+          "text": "本地 70B 模型与 8K 渲染提速最高 3.4×",
+          "fontRole": "heading",
+          "fontSize": 30,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "chart",
+          "chartType": "bar",
+          "barDir": "bar",
+          "x": 0.85,
+          "y": 1.65,
+          "w": 7.6,
+          "h": 4.7,
+          "axisLabelColor": "#E5E5EA",
+          "legendColor": "#E5E5EA",
+          "labels": [
+            "8K Export",
+            "Blender",
+            "70B LLM",
+            "Compile"
+          ],
+          "series": [
+            {
+              "name": "Prev Gen Tower (1.0×)",
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Aura Studio One",
+              "values": [
+                2.8,
+                3.1,
+                3.4,
+                2.6
+              ]
+            }
+          ],
+          "colors": [
+            "#6E6E73",
+            "accent"
+          ]
+        },
+        {
+          "type": "text",
+          "x": 8.9,
+          "y": 2.1,
+          "w": 3.6,
+          "h": 1.05,
+          "text": "192 GB",
+          "fontRole": "heading",
+          "fontSize": 44,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 8.9,
+          "y": 3.2,
+          "w": 3.6,
+          "h": 1.5,
+          "text": "统一 HBM3e 内存池与 800 GB/s 带宽，直接本地加载百亿参数大模型。",
+          "fontRole": "body",
+          "fontSize": 14,
+          "lineSpacing": 1.4,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "#F5F5F7",
+      "notes": "整机采用 100% 再生 6061-T6 铝合金整块 CNC 铣削，表面微米级喷砂阳极氧化，占地面积仅相当于两部手机并排。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 1.15,
+          "w": 4.9,
+          "h": 1.3,
+          "text": "整块 6061-T6 再生铝\nCNC 一体成型",
+          "fontRole": "heading",
+          "fontSize": 30,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 2.65,
+          "w": 4.9,
+          "h": 1.9,
+          "text": "历时 4 小时精密铣削与微米级阳极氧化喷砂，机身无一颗外露螺钉。\n\n底部微孔进气阵列兼顾声学阻尼与免工具防尘。",
+          "fontRole": "body",
+          "fontSize": 14,
+          "lineSpacing": 1.45,
+          "color": "#424245"
+        },
+        {
+          "type": "line",
+          "x": 0.8,
+          "y": 4.85,
+          "w": 4.7,
+          "h": 0,
+          "color": "#D2D2D7",
+          "width": 1.0
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 5.1,
+          "w": 2.4,
+          "h": 0.75,
+          "text": "3.8 L",
+          "fontRole": "heading",
+          "fontSize": 34,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "text",
+          "x": 0.8,
+          "y": 5.85,
+          "w": 2.4,
+          "h": 0.45,
+          "text": "整机体积",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "#6E6E73"
+        },
+        {
+          "type": "text",
+          "x": 3.3,
+          "y": 5.1,
+          "w": 2.6,
+          "h": 0.75,
+          "text": "168 mm",
+          "fontRole": "heading",
+          "fontSize": 34,
+          "bold": true,
+          "color": "#0066CC"
+        },
+        {
+          "type": "text",
+          "x": 3.3,
+          "y": 5.85,
+          "w": 2.6,
+          "h": 0.45,
+          "text": "方形桌面占地边长",
+          "fontRole": "body",
+          "fontSize": 12,
+          "color": "#6E6E73"
+        },
+        {
+          "type": "image",
+          "path": "assets/cnc_macro_v2.jpg",
+          "x": 6.1,
+          "y": 1.05,
+          "w": 6.6,
+          "h": 4.93,
+          "sizing": {
+            "type": "contain",
+            "w": 6.6,
+            "h": 4.93
+          }
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "背部集中提供 5 个全速 Thunderbolt 5（120 Gbps）、2 个 10GbE 万兆以太网口与 SD Express 读卡器，满足多屏剪辑与高速 NAS 直连。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 0.55,
+          "w": 11.6,
+          "h": 0.72,
+          "text": "5× Thunderbolt 5 与双万兆，桌面无需扩展坞",
+          "fontRole": "heading",
+          "fontSize": 30,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "image",
+          "path": "assets/rear_io_v2.jpg",
+          "x": 3.44,
+          "y": 1.35,
+          "w": 6.45,
+          "h": 3.6,
+          "sizing": {
+            "type": "contain",
+            "w": 6.45,
+            "h": 3.6
+          }
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 5.05,
+          "w": 3.5,
+          "h": 0.65,
+          "text": "5× Thunderbolt 5",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 5.7,
+          "w": 3.5,
+          "h": 0.9,
+          "text": "120 Gbps 带宽，直连三台 6K Pro 显示器",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 4.9,
+          "y": 5.05,
+          "w": 3.5,
+          "h": 0.65,
+          "text": "Dual 10GbE",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 4.9,
+          "y": 5.7,
+          "w": 3.5,
+          "h": 0.9,
+          "text": "双万兆以太网口，直连 NAS 与渲染集群",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "text_secondary"
+        },
+        {
+          "type": "text",
+          "x": 8.95,
+          "y": 5.05,
+          "w": 3.5,
+          "h": 0.65,
+          "text": "SD Express",
+          "fontRole": "heading",
+          "fontSize": 22,
+          "bold": true,
+          "color": "highlight"
+        },
+        {
+          "type": "text",
+          "x": 8.95,
+          "y": 5.7,
+          "w": 3.5,
+          "h": 0.9,
+          "text": "UHS-II / Express 高速摄影卡槽",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "text_secondary"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "聚焦三类核心桌面重度创作者：本地微调百亿大模型的 AI 工程师、多轨 8K RAW 调色师、以及需要实时光追预览的工业设计师。",
+      "elements": [
+        {
+          "type": "image",
+          "path": "assets/creator_desk_v2.jpg",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 13.333,
+          "h": 7.5,
+          "sizing": {
+            "type": "cover",
+            "w": 13.333,
+            "h": 7.5
+          }
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 5.3,
+          "h": 7.5,
+          "fill": "#0A0A0C",
+          "fillTransparency": 22
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 0.65,
+          "w": 4.3,
+          "h": 1.15,
+          "text": "为 AI 训练、8K 调色与\n工业仿真而设",
+          "fontRole": "heading",
+          "fontSize": 26,
+          "bold": true,
+          "color": "text_primary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 2.0,
+          "w": 4.2,
+          "h": 0.42,
+          "text": "AI 工程师",
+          "fontRole": "heading",
+          "fontSize": 16,
+          "bold": true,
+          "color": "accent"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 2.43,
+          "w": 4.2,
+          "h": 0.95,
+          "text": "192GB 统一内存本地微调 70B 参数模型。",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "#E5E5EA"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 3.6,
+          "w": 4.2,
+          "h": 0.42,
+          "text": "影视调色师",
+          "fontRole": "heading",
+          "fontSize": 16,
+          "bold": true,
+          "color": "accent_secondary"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 4.03,
+          "w": 4.2,
+          "h": 0.95,
+          "text": "8 条 8K RAW 实时回放，19 dBA 静音监听。",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "#E5E5EA"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 5.2,
+          "w": 4.2,
+          "h": 0.42,
+          "text": "工业设计师",
+          "fontRole": "heading",
+          "fontSize": 16,
+          "bold": true,
+          "color": "highlight"
+        },
+        {
+          "type": "text",
+          "x": 0.65,
+          "y": 5.63,
+          "w": 4.2,
+          "h": 0.95,
+          "text": "实时光线追踪与流体仿真同步预览。",
+          "fontRole": "body",
+          "fontSize": 13,
+          "color": "#E5E5EA"
+        }
+      ]
+    },
+    {
+      "background": "#FFFFFF",
+      "notes": "Pro 与 Ultra 均标配全套 5× TB5 与双万兆 I/O 及 19 dBA 静音散热架构，主要差异在于核心规模与统一内存容量（96GB vs 192GB）。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 0.65,
+          "w": 11.6,
+          "h": 0.75,
+          "text": "Pro 与 Ultra 双配置对比与核心规格",
+          "fontRole": "heading",
+          "fontSize": 30,
+          "bold": true,
+          "color": "#1D1D1F"
+        },
+        {
+          "type": "table",
+          "x": 0.85,
+          "y": 1.75,
+          "w": 11.6,
+          "colW": [
+            3.6,
+            4.0,
+            4.0
+          ],
+          "headerFill": "#1D1D1F",
+          "headerColor": "#FFFFFF",
+          "bodyColor": "#1D1D1F",
+          "zebraFill": "#F5F5F7",
+          "rows": [
+            [
+              "Specification",
+              "Aura Studio One Pro",
+              "Aura Studio One Ultra"
+            ],
+            [
+              "Compute Engine",
+              "32-Core CPU / 64-Core GPU",
+              "64-Core CPU / 128-Core GPU"
+            ],
+            [
+              "Unified HBM3e Memory",
+              "96 GB (400 GB/s)",
+              "192 GB (800 GB/s)"
+            ],
+            [
+              "NVMe Storage",
+              "2 TB PCIe 5.0",
+              "4 TB PCIe 5.0 (Up to 16 TB)"
+            ],
+            [
+              "Acoustic Floor",
+              "19 dBA (420W Load)",
+              "19 dBA (420W Load)"
+            ],
+            [
+              "Starting Price",
+              "RMB 24,999",
+              "RMB 39,999"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.85,
+          "y": 5.6,
+          "w": 11.6,
+          "h": 0.5,
+          "text": "全系标配 5× Thunderbolt 5、双万兆网口与 3 年上门专业工作站服务。",
+          "fontRole": "body",
+          "fontSize": 12.5,
+          "color": "#6E6E73"
+        }
+      ]
+    },
+    {
+      "background": "background",
+      "notes": "公布预售与正式发售节奏，强化起售价记忆。",
+      "elements": [
+        {
+          "type": "text",
+          "x": 1.2,
+          "y": 1.95,
+          "w": 10.9,
+          "h": 1.0,
+          "text": "12 月 5 日开启预售，RMB 24,999 起",
+          "fontRole": "heading",
+          "fontSize": 40,
+          "bold": true,
+          "color": "text_primary",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.2,
+          "y": 3.25,
+          "w": 10.9,
+          "h": 0.8,
+          "text": "AURA STUDIO ONE  ·  12 月 12 日正式发售",
+          "fontRole": "body",
+          "fontSize": 20,
+          "color": "accent",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 1.2,
+          "y": 4.35,
+          "w": 10.9,
+          "h": 0.6,
+          "text": "Pro RMB 24,999 起  |  Ultra RMB 39,999 起",
+          "fontRole": "mono",
+          "fontSize": 17,
+          "color": "text_secondary",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

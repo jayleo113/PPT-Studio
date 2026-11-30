@@ -1,0 +1,69 @@
+{
+  "id": "academic-defense",
+  "name": "Academic Defense",
+  "category": "Thesis Defense & Colloquium",
+  "philosophy": "Formal scholarly presentation: calm ivory/white ground, classic serif/sans pairing, clear section progress indicators, rigorous citation footers, and uncluttered equation/figure staging.",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#F7F7F5",
+    "surface_alt": "#ECECE7",
+    "text_primary": "#18181B",
+    "text_secondary": "#3F3F46",
+    "text_muted": "#71717A",
+    "accent": "#7C2D12",
+    "accent_secondary": "#1E3A8A",
+    "highlight": "#047857",
+    "border": "#D4D4D8",
+    "dark_band": "#18181B"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Segoe UI",
+    "mono": "Consolas",
+    "ea_fallback": "Noto Sans SC"
+  },
+  "typeScale": {
+    "coverTitle": 34,
+    "slideTitle": 22,
+    "sectionTitle": 28,
+    "subheading": 14,
+    "body": 13,
+    "caption": 9.5,
+    "kpi": 34,
+    "panelLabel": 11
+  },
+  "grid": {
+    "cols": 12,
+    "rows": 6,
+    "marginLeft": 0.65,
+    "marginRight": 0.65,
+    "marginTop": 0.55,
+    "marginBottom": 0.50,
+    "colGutter": 0.22,
+    "rowGutter": 0.18
+  },
+  "whitespace": {
+    "targetEmptyRatioMin": 0.28,
+    "targetEmptyRatioMax": 0.44,
+    "maxBulletsPerZone": 4
+  },
+  "chartStyle": {
+    "gridlines": "y-only-subtle",
+    "zeroChartJunk": true,
+    "directDataLabels": true,
+    "maxSeriesColors": 4
+  },
+  "antiAiConstraints": [
+    "No decorative rounded cards",
+    "Always cite paper/experiment provenance in bottom caption",
+    "Keep equations and proofs spacious and legible (>=13pt)"
+  ],
+  "layoutRhythm": [
+    "thesis-title-cover",
+    "research-question-and-gap",
+    "methodology-diagram-split",
+    "empirical-results-panel",
+    "ablation-table-analysis",
+    "contributions-and-future"
+  ]
+}
