@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Narrative Plan",
+  "type": "object",
+  "required": ["deck_title", "core_thesis", "slides"],
+  "properties": {
+    "deck_title": { "type": "string", "minLength": 1 },
+    "core_thesis": { "type": "string", "minLength": 1 },
+    "deck_type": {
+      "type": "string",
+      "enum": ["political_civic", "academic_defense", "business_finance", "engineering_data", "tech_launch"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["speakable", "keynote_minimal"]
+    },
+    "style": { "type": "string" },
+    "target_duration_minutes": { "type": "number", "exclusiveMinimum": 0 },
+    "audience": { "type": "string" },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "claim", "speaker_notes"],
+        "properties": {
+          "slide": { "type": "integer", "minimum": 1 },
+          "role": {
+            "type": "string",
+            "enum": ["cover", "toc", "transition", "content", "closing"]
+          },
+          "claim": { "type": "string", "minLength": 1 },
+          "layout_archetype": { "type": "string" },
+          "reasoning_lines": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidence_with_scope": { "type": "string" },
+          "spoken_bridge": { "type": "string" },
+          "speaker_notes": { "type": "string", "minLength": 1 },
+          "duration_sec": { "type": "number", "minimum": 0 },
+          "chapter_index": { "type": "integer", "minimum": 1 },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["number", "title"],
+              "properties": {
+                "number": { "type": "string" },
+                "title": { "type": "string" },
+                "summary": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

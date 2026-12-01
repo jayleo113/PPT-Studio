@@ -1,7 +1,19 @@
-# PPT-Studio — 第一性原理驱动的演示创作与开发框架
+# PPT-Studio — Agent-Agnostic 确定性 PPT 生产 SDK
+
+**核心架构定位（职责边界）**：
+- **外部 AI Agent（Codex / Claude Code / Antigravity）**：负责需求理解、资料研究、叙事设计、文案撰写、审美决策、图片筛选与视觉看图验收。
+- **PPT-Studio SDK**：专注做确定性执行与质量保障——JSON Schema 契约校验、风格与原生组件原语、SVG→DrawingML 高保真编译、原生图表/三线表槽位注入、双轨讲稿导出、PowerPoint COM 真机渲染与统一 `issues.json` 结构化错误定位。
 
 **最高核心思想（First Principles）**：无论是开发 Studio 工具链还是创作每一页幻灯片，一切设计都必须从**最本质的目标**出发，拒绝惯性套路与形式主义堆砌：
-- **开发层面**：PPT 生产的本质链路是四步——`先立论成稿与校验（Script-First） → 模型自由构图（含同风格目录/过渡页） → 编译为原生可编辑 .pptx（同步写入 Notes 与导出独立讲稿） → PowerPoint COM 真机看图与对抗性自审`。
+- **开发层面**：SDK 确定性闭环只有四步——`Schema 与反 AI 文本契约校验 → 原语/SVG 高保真编译（含原生图表注入与讲稿导出） → PowerPoint COM 真机渲染与溢出测量 → 统一 issues.json 审计（30 分客观分 + 外部 Agent 70 分看图验收）`。
+
+## 0. 资料库与参考库渐进式加载协议
+外部 Agent 动笔前必须按需、渐进式调用仓库知识资产（先索引、再按任务领域按需读取）：
+1. 运行 `python scripts/studio_cli.py catalog` 查看 `resources/catalog/index.json` 与可用 Style 列表。
+2. 按领域读取 `resources/knowledge/*.json`（**仅用于术语规范、指标口径防坑与图表选型，严禁从中编造数据**）。
+3. 按需读取 `references/design_reference_library.json`（**仅提取留白比例、字号级差与构图节奏规律，严禁照搬模板框**）。
+4. 撰写文案前完整读取 `skills/ppt-studio/anti_ai_copywriting.md`。
+5. **素材真实性准入规则**：`political_civic`（时政/思政/民生类）在 `validate` 阶段若 `asset_manifest.json` 出现 `source_type == "ai_generated"`，直接报 `blocking` 级错误拦截。
 - **创作层面**：不套“三栏卡片 / 假公式 / 封面硬塞 KPI / 四字空话目录 / 结尾硬贴口号”等惯性模板。动笔前先追问最本质的问题：**整场演示要证明什么唯一主线？这一页在因果链上扮演什么角色？如果上台的人不是写 PPT 的人，他看着这页能不能直接念顺、讲透？**
 
 ## 1. Script-First 文本工程：先立论成稿，后画 SVG

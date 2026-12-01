@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "KN_AI_ML_SYSTEMS",
+  "domain": "ai-ml-systems",
+  "updated_at": "2026-11-30",
+  "terminology": {
+    "Arithmetic Intensity": "FLOPs per Byte transferred from HBM to SRAM (FLOP/B).",
+    "Roofline Ridge Point": "Peak Compute (FLOP/s) / Peak Memory Bandwidth (Byte/s). E.g. H100 SXM FP16: 989 TFLOP/s / 3.35 TB/s = 295.2 FLOP/B.",
+    "PUE": "Power Usage Effectiveness = Total Facility Energy / IT Equipment Energy (typical hyperscale AI DC: 1.10–1.35)."
+  },
+  "common_pitfalls": [
+    "p > 0.05 in a small-sample ablation does NOT prove equivalence or 'zero accuracy loss'; report exact scores and sample size.",
+    "Schematic 32x32 attention matrices downsampled from 128K (2048x2048 blocks) must explicitly state downsampling scale.",
+    "Never present simulated benchmark numbers as production measurements or live deployment metrics."
+  ],
+  "diagram_guidelines": [
+    "Show tensor shapes [B, H, L, d] and memory tier transitions (HBM -> SRAM) on mechanism figures.",
+    "Separate theoretical hardware roofline from simulated or measured operating points."
+  ]
+}

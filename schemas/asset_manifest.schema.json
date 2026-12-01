@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Asset Manifest",
+  "type": "object",
+  "required": ["schema_version", "project_id", "assets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "source_type", "output_path", "editability", "license"],
+        "properties": {
+          "asset_id": { "type": "string", "minLength": 1 },
+          "resource_id": { "type": "string" },
+          "resource_version": { "type": "string" },
+          "dataset_id": { "type": ["string", "null"] },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "real_photography",
+              "programmatic_chart",
+              "3d_render",
+              "ai_generated",
+              "vector_diagram"
+            ]
+          },
+          "output_path": { "type": "string", "minLength": 1 },
+          "file_hash": { "type": "string" },
+          "editability": { "type": "string" },
+          "license": {
+            "type": ["object", "string"]
+          },
+          "provenance": { "type": ["object", "string"] },
+          "validation": { "type": "object" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT-Studio Presentation IR",
+  "type": "object",
+  "required": ["schema_version", "project_id", "design_system_id", "slides"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "author": { "type": "string" },
+    "design_system_id": { "type": "string" },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "narrative_role", "question_answered", "elements"],
+        "properties": {
+          "slide_id": { "type": "string" },
+          "narrative_role": { "type": "string" },
+          "question_answered": { "type": "string" },
+          "claim_ids": { "type": "array", "items": { "type": "string" } },
+          "dataset_ids": { "type": "array", "items": { "type": "string" } },
+          "reference_ids": { "type": "array", "items": { "type": "string" } },
+          "layout_id": { "type": "string" },
+          "background": { "type": "string" },
+          "notes": { "type": "string" },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "box", "editability"],
+              "properties": {
+                "id": { "type": "string" },
+                "type": { "type": "string" },
+                "role": { "type": "string" },
+                "box": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+                "editability": { "type": "string", "enum": ["native", "native_group", "vector_asset", "raster_asset", "media"] },
+                "asset_id": { "type": "string" },
+                "dataset_id": { "type": "string" },
+                "style_token": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

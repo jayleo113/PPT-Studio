@@ -113,6 +113,18 @@ def test_end_to_end_smoke_build_render_qa(tmp_path: Path):
     anti = analyze_anti_ai(pptx_path)
     assert anti["anti_ai_score_out_of_15"] >= 13.0
 
-    score = score_deck(pptx_path)
+    pending_score = score_deck(pptx_path)
+    assert pending_score["passed_90_bar"] is False
+    assert pending_score["visual_review"]["status"] == "pending_agent_visual_review"
+
+    score = score_deck(
+        pptx_path,
+        visual_critic_scores={
+            "visual_design": 23.0,
+            "narrative_quality": 18.0,
+            "info_efficiency": 14.0,
+            "chart_asset_quality": 9.0,
+        },
+    )
     assert score["passed_90_bar"] is True
     assert inspect_template(pptx_path)["slide_count"] == 2

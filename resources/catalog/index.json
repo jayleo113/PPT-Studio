@@ -110,6 +110,84 @@
       "license": {"status": "analytical_reference", "reuse_scope": "pattern_only"},
       "editability": "native",
       "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_SPEC_ANTI_AI",
+      "kind": "copywriting_spec",
+      "version": "2.0.0",
+      "title": "Empirical Anti-AI Copywriting & Spoken-Script Specification",
+      "domains": ["all", "political_civic", "business", "academic", "tech_launch"],
+      "semantic_roles": ["copywriting", "anti_ai", "speaker_notes"],
+      "style_affinity": ["kraft-paper", "indigo-porcelain", "ikb"],
+      "source": {"type": "internal_curated", "locator": "skills/ppt-studio/anti_ai_copywriting.md"},
+      "license": {"status": "verified", "reuse_scope": "global"},
+      "editability": "native",
+      "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_STYLE_MAGAZINE",
+      "kind": "style_system",
+      "version": "1.0.0",
+      "title": "Style A: Editorial Magazine Presets (kraft-paper, ink-classic, indigo-porcelain, forest-ink, dune)",
+      "domains": ["political_civic", "business", "strategy", "academic", "editorial"],
+      "semantic_roles": ["style_tokens", "palette", "typography"],
+      "style_affinity": ["kraft-paper", "ink-classic", "indigo-porcelain", "forest-ink", "dune"],
+      "source": {"type": "original_code", "locator": "engine/design/styles.py"},
+      "license": {"status": "verified", "reuse_scope": "global"},
+      "editability": "native",
+      "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_STYLE_SWISS",
+      "kind": "style_system",
+      "version": "1.0.0",
+      "title": "Style B: Swiss Internationalism Presets (ikb, safety-orange, lemon, lemon-green)",
+      "domains": ["ai", "tech_launch", "engineering", "datacenter", "systems"],
+      "semantic_roles": ["style_tokens", "palette", "typography"],
+      "style_affinity": ["ikb", "safety-orange", "lemon", "lemon-green"],
+      "source": {"type": "original_code", "locator": "engine/design/styles.py"},
+      "license": {"status": "verified", "reuse_scope": "global"},
+      "editability": "native",
+      "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_COMP_STRUCTURAL_SLIDES",
+      "kind": "component_primitive",
+      "version": "2.0.0",
+      "title": "Polymorphic Pure-Typographic TOC & Transition SVG Primitives",
+      "domains": ["all", "political_civic", "business", "academic", "tech_launch"],
+      "semantic_roles": ["toc", "transition", "navigation"],
+      "style_affinity": ["kraft-paper", "indigo-porcelain", "ikb"],
+      "source": {"type": "original_code", "locator": "engine/design/structural_slides.py"},
+      "license": {"status": "verified", "reuse_scope": "global"},
+      "editability": "native",
+      "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_COMP_NATIVE_PRIMITIVES",
+      "kind": "component_primitive",
+      "version": "1.0.0",
+      "title": "Style-Aware Native PPTX Primitives (Three-Line Table, Charts, Source Footer)",
+      "domains": ["all", "business", "finance", "academic", "political_civic", "engineering"],
+      "semantic_roles": ["three_line_table", "native_chart", "waterfall", "source_footer"],
+      "style_affinity": ["kraft-paper", "indigo-porcelain", "ikb"],
+      "source": {"type": "original_code", "locator": "engine/components/native_primitives.py"},
+      "license": {"status": "verified", "reuse_scope": "global"},
+      "editability": "native",
+      "validation": {"status": "tested"}
+    },
+    {
+      "resource_id": "RES_REF_LIBRARY",
+      "kind": "design_reference",
+      "version": "1.0.0",
+      "title": "Full Design Reference Library (Whitespace, Type Scale & Rhythm Patterns)",
+      "domains": ["all", "business", "academic", "tech_launch", "editorial"],
+      "semantic_roles": ["whitespace_ratio", "type_scale", "rhythm"],
+      "style_affinity": ["corporate-strategy", "scientific-editorial", "apple-minimalism"],
+      "source": {"type": "analytical_reference", "locator": "references/design_reference_library.json"},
+      "license": {"status": "analytical_reference", "reuse_scope": "pattern_only"},
+      "editability": "native",
+      "validation": {"status": "tested"}
     }
   ]
 }

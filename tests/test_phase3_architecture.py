@@ -19,11 +19,166 @@ from validators.evidence_validator import validate_evidence
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_phase3_schemas_validate_artifacts():
+def _make_self_contained_project(proj: Path) -> Path:
+    """Create a minimal, schema-valid self-contained project in tmp_path (no .gitignore deps)."""
+    proj.mkdir(parents=True, exist_ok=True)
+    (proj / "project_manifest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project_id": proj.name,
+                "title": "Self-Contained SDK Test Deck",
+                "mode": "autonomous",
+                "quality_tier": "standard",
+                "audience": "Engineering",
+                "scenario": "technical-briefing",
+                "language": "zh-CN",
+                "slide_range": [2, 4],
+                "aspect_ratio": "16:9",
+                "allow_web_research": False,
+                "design_system_id": "corporate-strategy",
+                "motion_mode": "restrained",
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (proj / "claim_registry.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project_id": proj.name,
+                "claims": [
+                    {
+                        "claim_id": "C1",
+                        "text": "2026年算力密度提升至 2.4x",
+                        "status": "verified",
+                        "evidence_ids": ["E1"],
+                        "dataset_id": "DS1",
+                        "used_in_slides": ["S2"],
+                    }
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (proj / "entity_registry.json").write_text(
+        json.dumps({"schema_version": "1.0", "project_id": proj.name, "entities": []}, indent=2),
+        encoding="utf-8",
+    )
+    (proj / "dataset_registry.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project_id": proj.name,
+                "datasets": [
+                    {
+                        "dataset_id": "DS_NATIVE",
+                        "title": "Native Chart Capex",
+                        "chart_type": "bar",
+                        "labels": ["2024", "2025", "2026", "2027"],
+                        "series": [{"name": "Capex", "values": [60, 110, 170, 230]}],
+                        "source": "Internal Benchmark",
+                    },
+                    {
+                        "dataset_id": "DS1",
+                        "title": "Compute Density Trend",
+                        "chart_type": "line",
+                        "labels": ["2024", "2025", "2026", "2027"],
+                        "series": [{"name": "Density", "values": [1.0, 1.4, 1.8, 2.4]}],
+                        "source": "Internal Benchmark",
+                    },
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (proj / "asset_requests.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "requests": [
+                    {
+                        "asset_id": "A_TREND",
+                        "generator": "trend_panel",
+                        "dataset_id": "DS1",
+                        "filename": "trend_panel.png",
+                        "query": "trend_panel",
+                        "editability": "raster_asset",
+                    }
+                ],
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (proj / "presentation_ir.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project_id": proj.name,
+                "title": "Self-Contained SDK Test Deck",
+                "design_system_id": "corporate-strategy",
+                "slides": [
+                    {
+                        "slide_id": "S1",
+                        "narrative_role": "cover",
+                        "question_answered": "What is this deck about?",
+                        "elements": [
+                            {
+                                "id": "s1_title",
+                                "type": "text",
+                                "text": "Self-Contained SDK Test Deck",
+                                "box": [1.0, 2.0, 10.0, 1.5],
+                                "editability": "native",
+                            }
+                        ],
+                    },
+                    {
+                        "slide_id": "S2",
+                        "narrative_role": "evidence",
+                        "question_answered": "How does density scale?",
+                        "claim_ids": ["C1"],
+                        "dataset_ids": ["DS_NATIVE"],
+                        "elements": [
+                            {
+                                "id": "s2_title",
+                                "type": "text",
+                                "text": "Compute Density Trend",
+                                "box": [0.8, 0.5, 11.0, 0.8],
+                                "editability": "native",
+                            },
+                            {
+                                "id": "s2_chart",
+                                "type": "chart",
+                                "chartType": "line",
+                                "box": [0.8, 1.6, 11.0, 4.5],
+                                "editability": "native",
+                                "dataset_id": "DS_NATIVE",
+                            },
+                        ],
+                    },
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    return proj
+
+
+def test_phase3_schemas_validate_artifacts(tmp_path: Path):
+    proj = _make_self_contained_project(tmp_path / "schema_proj")
     for schema_name, target in [
-        ("project_manifest.schema.json", ROOT / "projects" / "ai-datacenter-2026" / "project_manifest.json"),
-        ("claim_registry.schema.json", ROOT / "projects" / "ai-datacenter-2026" / "claim_registry.json"),
-        ("presentation_ir.schema.json", ROOT / "projects" / "ai-datacenter-2026" / "presentation_ir.json"),
+        ("project_manifest.schema.json", proj / "project_manifest.json"),
+        ("claim_registry.schema.json", proj / "claim_registry.json"),
+        ("presentation_ir.schema.json", proj / "presentation_ir.json"),
         ("entity_registry.schema.json", ROOT / "examples" / "03-apple-keynote-launch" / "entity_registry.json"),
     ]:
         schema = json.loads((ROOT / "schemas" / schema_name).read_text(encoding="utf-8"))
@@ -38,9 +193,7 @@ def test_resource_catalog_search_hits():
 
 
 def test_full_dag_incremental_invalidation_and_motion(tmp_path: Path):
-    # Copy projects/ai-datacenter-2026 into tmp_path so tests don't mutate repo state
-    proj = tmp_path / "ai-datacenter-2026"
-    shutil.copytree(ROOT / "projects" / "ai-datacenter-2026", proj)
+    proj = _make_self_contained_project(tmp_path / "ai-datacenter-2026")
 
     orch = ProjectOrchestrator(proj)
     res1 = orch.run(quality="standard", no_com=False)
@@ -71,7 +224,15 @@ def test_full_dag_incremental_invalidation_and_motion(tmp_path: Path):
 
 
 def test_template_adaptation_and_single_slide_revision(tmp_path: Path):
-    base_pptx = ROOT / "output" / "02-corporate-strategy" / "industrial-global-strategy.pptx"
+    from pptx import Presentation
+
+    base_pptx = tmp_path / "base_template.pptx"
+    prs = Presentation()
+    for idx in range(2):
+        slide = prs.slides.add_slide(prs.slide_layouts[6])
+        tx = slide.shapes.add_textbox(100000, 100000, 4000000, 1000000)
+        tx.text_frame.text = f"Slide {idx + 1}"
+    prs.save(str(base_pptx))
     adapted = tmp_path / "adapted.pptx"
     adapt_res = adapt_from_template(
         base_pptx,
@@ -105,8 +266,7 @@ def test_baseline_regressions_fixed():
 
 
 def test_degraded_no_com_mode_honest_reporting(tmp_path: Path):
-    proj = tmp_path / "dc_no_com"
-    shutil.copytree(ROOT / "projects" / "ai-datacenter-2026", proj)
+    proj = _make_self_contained_project(tmp_path / "dc_no_com")
     res = ProjectOrchestrator(proj).run(quality="fast", no_com=True)
     assert res["execution_log"]["apply_motion"] == "degraded_no_com"
     assert res["nodes"]["render"]["renderer"] == "openxml-preview"

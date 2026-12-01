@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "KN_BUSINESS_FINANCE",
+  "domain": "business-finance",
+  "updated_at": "2026-11-30",
+  "terminology": {
+    "TAM / SAM / SOM": "Total Addressable / Serviceable Addressable / Serviceable Obtainable Market.",
+    "ARR": "Annual Recurring Revenue; distinguish ending ARR share vs net-increment ARR share.",
+    "NDR": "Net Dollar Retention = (Starting ARR + Expansion - Churn) / Starting ARR.",
+    "CAC Payback": "Customer Acquisition Cost / (Monthly Gross Margin per Customer)."
+  },
+  "common_pitfalls": [
+    "Never mix ending ARR share (e.g., ASEAN $27.5M / $42.0M = 65.5%) with net-increment share ($27.5M / $37.5M = 73.3%).",
+    "Waterfall bridge start + positive deltas - negative deltas must equal ending bar exactly.",
+    "Qualitative 2x2 positioning matrices must explicitly state qualitative/rubric basis rather than implying unmeasured precision."
+  ],
+  "chart_guidelines": [
+    "Use native stacked-bar waterfall charts for P&L and ARR bridges so numbers remain editable in Excel/PowerPoint.",
+    "Do not draw arbitrary polygons as geographic country boundaries; use schematic corridor networks or real geographic projections."
+  ]
+}

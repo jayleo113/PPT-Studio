@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "KN_VISUAL_PRESENTATION",
+  "domain": "visual-presentation",
+  "updated_at": "2026-11-30",
+  "rules": {
+    "contrast_floor": "Target >= 4.5:1 for body text and >= 3.0:1 for large display/KPI text on solid backgrounds.",
+    "min_visual_coverage": "Content slides should maintain >= 22% foreground visual/structural coverage to avoid blank voids.",
+    "overflow_repair_order": [
+      "1. Tighten unnecessary copy",
+      "2. Adjust layout/column split",
+      "3. Move deep derivations to speaker notes or split slide",
+      "4. Fine-tune font size only within readable bounds (>= 13pt body for consulting)"
+    ],
+    "cjk_typography": "Always inject explicit <a:ea typeface='...'/> alongside <a:latin/> for mixed CJK/Latin consistency."
+  },
+  "ft_visual_vocabulary": {
+    "change_over_time": ["column", "line", "area"],
+    "magnitude_comparison": ["bar", "grouped_bar", "stacked_bar"],
+    "part_to_whole": ["stacked_bar", "waterfall"],
+    "ranking": ["horizontal_bar", "ordered_table"]
+  },
+  "slide_audit_taxonomy": [
+    "Typography: text overflow, micro-text (<12pt body), orphan punctuation",
+    "Layout: low visual coverage (<22%), overlap, out-of-bounds",
+    "Color: low contrast (<4.5:1), inconsistent series encoding",
+    "Imagery: aspect distortion, missing visual anchor"
+  ]
+}

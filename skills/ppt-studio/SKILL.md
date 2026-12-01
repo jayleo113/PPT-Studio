@@ -36,16 +36,27 @@ description: Script-first, first-principles native PowerPoint production toolkit
      - 自动通过 PowerPoint COM 导出 1080p PNG、`contact_sheet.png` 并检测文本溢出。
    - **对抗性自审**：打开 `contact_sheet.png` 与关键页 PNG，以“第一次拿到 PPT 上台直接念的陌生讲者 + 挑剔设计总监”视角逐页检查可念性、数据口径、0 AI 生图、无遮罩断层、留白与明暗节奏。
 
-## 常用执行入口
+## SDK 标准执行入口（Agent-Agnostic 7 大子命令）
+
+外部 Agent 遵循**渐进式加载协议**：先 `catalog` 查索引 → 按需读 `resources/knowledge/*.json` / `references/design_reference_library.json` / `anti_ai_copywriting.md` → `validate` 过文本与素材准入（`political_civic` 严禁 `ai_generated`）→ `compile` → `render` → 看图后 `audit`：
 
 ```powershell
-# 1. 探测本机能力 & 查看可选 Style
+# 1. 探测本机能力 & 初始化项目
 .venv\Scripts\python.exe scripts\studio_cli.py probe
-.venv\Scripts\python.exe scripts\studio_cli.py styles
+.venv\Scripts\python.exe scripts\studio_cli.py init --project <project_dir>
 
-# 2. 文本对抗性预审（画 SVG 前先过这一关）
-.venv\Scripts\python.exe scripts\studio_cli.py validate-plan --plan <project_dir>\narrative_plan.json
+# 2. 渐进式查看目录与 Style 预设
+.venv\Scripts\python.exe scripts\studio_cli.py catalog --query "anti_ai"
 
-# 3. 一键完成：文本校验 -> SVG 混合编译 -> 写入 Speaker Notes -> 导出 .md/.docx 讲稿 -> COM 渲染 -> 溢出检测
-.venv\Scripts\python.exe scripts\studio_cli.py svg-build --project <project_dir> --svg-subdir svg --narrative <project_dir>\narrative_plan.json --out <out.pptx> --render --check-overflow
+# 3. 契约与反 AI 文案预审（输出统一 issues.json）
+.venv\Scripts\python.exe scripts\studio_cli.py validate --project <project_dir>
+
+# 4. 统一编译（自动识别 svg/ 或 IR/spec，注入原生图表与双轨讲稿）
+.venv\Scripts\python.exe scripts\studio_cli.py compile --project <project_dir> --style kraft-paper --out <out.pptx>
+
+# 5. COM 真机渲染与 BoundHeight 溢出测量
+.venv\Scripts\python.exe scripts\studio_cli.py render --pptx <out.pptx> --out-dir <previews_dir>
+
+# 6. 客观 QA + Anti-AI + 评分（传入外部 Agent 看图后的 --visual-scores JSON 才计算 100 分）
+.venv\Scripts\python.exe scripts\studio_cli.py audit --pptx <out.pptx> --project <project_dir>
 ```
