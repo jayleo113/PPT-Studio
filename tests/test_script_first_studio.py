@@ -33,7 +33,7 @@ def test_structural_toc_and_transition_svgs_match_style() -> None:
         total_slides=12,
     )
     assert "#F7F5F0" in trans
-    assert "#EFECE6" in trans
+    assert "#EFECE6" not in trans
     assert "#B45309" in trans
 
 

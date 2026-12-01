@@ -18,7 +18,8 @@ description: Script-first, first-principles native PowerPoint production toolkit
    - **跑文本对抗性预审**：在画图前先校验逻辑因果链、拦截碎片词条/空话、核查跨页数字口径冲突（如 `4 亿` vs `4.5 亿`、`2500 万` vs `3727 万`）并确保讲稿完整。
 
 2. **Step 2 · 同源风格与自由构图**：
-   - **目录与过渡页**：调用 `engine/design/structural_slides.py` 按当前 `StyleTokens` 自动生成（**与正文统一采用亮纸底 `paper` + `paper_alt` 浅块，仅首尾封面/封底用 `dark_anchor`**，避免放映时“亮-黑-亮”闪屏突兀；且过渡页不重复目录标题）。
+   - **目录与过渡页**：调用 `engine/design/structural_slides.py` 按当前 `StyleTokens` 自动生成（**与正文统一采用亮纸底 `paper`，按 `swiss`/`magazine` 流派使用纯排版多态过渡与 `4:8` / 双栏目录，禁用大灰卡片与粗竖条**，仅首尾封面/封底用 `dark_anchor`）。
+   - **锯齿形节奏与原生图表槽位**：通过 `studio_cli.py fit` 获取 `recommended_rhythm`，避免连续高密度页；SVG 内可用 `slot_dataset__<ID>__bar|line|table` 注入原生可编辑图表。
    - **去 AI 味语言转化**：少用 `XXXX：YYYY` 冒号标签体与工整排比，拒绝连续多页“第一重/第二重道理”式说教，用真人汇报的直接陈述句与提问句起标题。
    - **正文与封面页**：直接设计 1280×720 SVG，由 `engine/pptx/svg_adapter.py` 编译为**原生可编辑 DrawingML**；封面只做“主视觉 + 清晰标题 + 一句话副标”，不塞 KPI 和元标签小字。
    - **按 PPT 类型决定配图密度与风格**：

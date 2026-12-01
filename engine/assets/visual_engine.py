@@ -82,7 +82,7 @@ def generate_scientific_visuals(out_dir: Path) -> dict[str, Path]:
         (4.1, 0.7, 6.9, 1.15, "#F1F5F9", "#94A3B8", "Pruned KV Tiles (82% of Context): Zero HBM Read"),
     ]
     for x, y, w, h, fc, ec, txt in nodes:
-        rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.1", facecolor=fc, edgecolor=ec, linewidth=1.4)
+        rect = patches.Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=1.2)
         ax2.add_patch(rect)
         tc = "#FFFFFF" if fc == "#0F4C81" else "#0F172A"
         ax2.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=7.6, fontweight="bold", color=tc)
@@ -93,7 +93,7 @@ def generate_scientific_visuals(out_dir: Path) -> dict[str, Path]:
 
     plt.tight_layout()
     p_attn = out_dir / "fig_attention_mechanism_v2.png"
-    fig.savefig(p_attn, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(p_attn, dpi=240, transparent=True)
     plt.close(fig)
     outputs["attention"] = p_attn
 
@@ -120,7 +120,7 @@ def generate_scientific_visuals(out_dir: Path) -> dict[str, Path]:
     ax.spines["right"].set_visible(False)
     plt.tight_layout()
     p_roof = out_dir / "fig_roofline_v2.png"
-    fig.savefig(p_roof, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(p_roof, dpi=240, transparent=True)
     plt.close(fig)
     outputs["roofline"] = p_roof
 
@@ -150,7 +150,7 @@ def generate_business_visuals(out_dir: Path) -> dict[str, Path]:
         (54, 4, 40, 22, "#DBEAFE", "#005EB8", "ASEAN CORRIDOR (M1–M12)\n18.6% CAGR | SAM $860M (2030E)"),
     ]
     for zx, zy, zw, zh, fc, ec, zlbl in zones:
-        rect = patches.FancyBboxPatch((zx, zy), zw, zh, boxstyle="round,pad=0.3,rounding_size=2.0", facecolor=fc, edgecolor=ec, lw=1.1)
+        rect = patches.Rectangle((zx, zy), zw, zh, facecolor=fc, edgecolor=ec, lw=1.1)
         ax.add_patch(rect)
         ax.text(zx + zw / 2, zy + zh - 3.5, zlbl, ha="center", va="top", fontsize=7.8, fontweight="bold", color=ec)
 
@@ -177,7 +177,7 @@ def generate_business_visuals(out_dir: Path) -> dict[str, Path]:
         sp.set_edgecolor("#CBD5E1")
     plt.tight_layout()
     p_map = out_dir / "fig_geo_expansion_map.png"
-    fig.savefig(p_map, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(p_map, dpi=240, transparent=True)
     plt.close(fig)
     outputs["map"] = p_map
 
@@ -208,7 +208,7 @@ def generate_business_visuals(out_dir: Path) -> dict[str, Path]:
     ax.set_title("2026–2029E Overseas ARR Bridge ($M) [Strategy Model]", loc="left", fontsize=10, fontweight="bold", color="#0B1F3A", pad=8)
     plt.tight_layout()
     p_wf = out_dir / "fig_arr_waterfall.png"
-    fig.savefig(p_wf, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(p_wf, dpi=240, transparent=True)
     plt.close(fig)
     outputs["waterfall"] = p_wf
 
@@ -239,7 +239,7 @@ def generate_business_visuals(out_dir: Path) -> dict[str, Path]:
     ax.set_yticks([])
     plt.tight_layout()
     p_mat = out_dir / "fig_positioning_matrix.png"
-    fig.savefig(p_mat, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(p_mat, dpi=240, transparent=True)
     plt.close(fig)
     outputs["matrix"] = p_mat
 

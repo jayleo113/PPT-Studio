@@ -104,7 +104,21 @@ def validate_narrative(
     }
 
 
-EMPTY_BUZZWORDS = ("赋能", "抓手", "协同演进", "生态闭环", "全面推进")
+EMPTY_BUZZWORDS = (
+    "赋能",
+    "抓手",
+    "协同演进",
+    "生态闭环",
+    "全面推进",
+    "深度剖析",
+    "全方位",
+    "多维度",
+    "底层逻辑",
+    "顶层设计",
+    "组合拳",
+)
+
+COLON_LABEL_RE_STR = r"^(?:\d{1,2}\s*[·.\s]*)?[\u4e00-\u9fff]{2,6}\s*[:：]\s*\S+"
 
 
 def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
@@ -128,6 +142,9 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
             issues.append(NarrativeIssue("deck", "critical", "missing-transition-slide", "Decks with >=5 slides must include 'transition' slides."))
 
     claims: list[str] = []
+    colon_label_slides: list[int] = []
+    prev_arch = ""
+    colon_re = re.compile(COLON_LABEL_RE_STR)
     for idx, s in enumerate(slides, start=1):
         role = s.get("role", "content")
         claim = s.get("claim", "").strip()
@@ -135,7 +152,25 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
         bridge = s.get("spoken_bridge", "").strip()
         reasoning = s.get("reasoning_lines", [])
         scope = s.get("evidence_with_scope", "").strip()
+        arch = s.get("layout_archetype", "").strip()
         claims.append(claim)
+
+        if arch:
+            if arch == prev_arch:
+                issues.append(
+                    NarrativeIssue(
+                        idx,
+                        "warning",
+                        "repeated-adjacent-layout-archetype",
+                        f"Slide {idx} repeats layout_archetype '{arch}' from previous slide.",
+                    )
+                )
+            prev_arch = arch
+        else:
+            prev_arch = ""
+
+        if colon_re.match(claim):
+            colon_label_slides.append(idx)
 
         if not claim:
             issues.append(NarrativeIssue(idx, "critical", "missing-claim", f"Slide {idx} missing 'claim'."))
@@ -156,6 +191,8 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
                 ch_title = ch.get("title", "").strip()
                 if len(re.sub(r"[^一-鿿]", "", ch_title)) <= 5:
                     issues.append(NarrativeIssue(idx, "critical", "empty-four-char-toc", f"TOC chapter '{ch_title}' is too abstract; state the argument progression."))
+                if colon_re.match(ch_title):
+                    colon_label_slides.append(idx)
 
         if mode == "speakable" and role == "content":
             if not reasoning:
@@ -171,6 +208,16 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
 
         if re.search(r"\d,\d{3}亿", combined_text):
             issues.append(NarrativeIssue(idx, "critical", "unintuitive-cjk-number", f"Slide {idx} formats large Chinese unit with English comma (e.g. '1,087亿'); write '1087 亿' instead."))
+
+    if len(colon_label_slides) >= 2:
+        issues.append(
+            NarrativeIssue(
+                "deck",
+                "critical",
+                "repeated-colon-label-cliche",
+                f"Repeated 'XXXX：YYYY' colon-label titles detected on slides {colon_label_slides}; use direct claims or questions.",
+            )
+        )
 
     critical_count = sum(1 for i in issues if i.severity == "critical")
     pacing_fit = None

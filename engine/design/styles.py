@@ -243,6 +243,30 @@ STYLES: dict[str, StyleTokens] = {
 }
 
 
+DESIGN_SYSTEM_STYLE_MAP: dict[str, str] = {
+    "academic-defense": "indigo-porcelain",
+    "apple-minimalism": "ink-classic",
+    "corporate-strategy": "ink-classic",
+    "custom-reference": "kraft-paper",
+    "documentary-narrative": "kraft-paper",
+    "editorial-magazine": "kraft-paper",
+    "engineering-technical": "ikb",
+    "financial-research": "indigo-porcelain",
+    "scientific-editorial": "indigo-porcelain",
+    "swiss-typography": "ikb",
+}
+
+
+def resolve_style_for_design_system(design_system_id: str | None) -> str:
+    """Map a design-systems/*.json ID to its corresponding StyleTokens preset name."""
+    if not design_system_id:
+        return "kraft-paper"
+    key = str(design_system_id).strip().lower()
+    if key in STYLES:
+        return key
+    return DESIGN_SYSTEM_STYLE_MAP.get(key, "kraft-paper")
+
+
 def get_style(name: str = "kraft-paper") -> StyleTokens:
     if name not in STYLES:
         raise KeyError(f"Unknown style '{name}'. Available: {', '.join(STYLES)}")

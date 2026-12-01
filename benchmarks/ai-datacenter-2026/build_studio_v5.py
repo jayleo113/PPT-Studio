@@ -62,34 +62,40 @@ def write_svgs(svg_dir: Path, style_name: str) -> None:
   <text x="64" y="676" font-family="{t.kicker_font}" font-size="11" fill="{cover_muted}">Sources: IEA Energy &amp; AI (2025/2026) · Amazon/Alphabet/Microsoft/Meta 2026 Guidance · NVIDIA GB200 NVL72</text>
 </svg>"""
 
-    # Slide 2: Big-4 CapEx KPI Tower (4-column true-scale vertical towers + right context)
+    # Slide 2: 4:8 Asymmetric Layout (Left thesis + $740B total; Right horizontal true-scale bars)
     s2 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <rect width="1280" height="720" fill="{t.paper}"/>
   <text x="64" y="56" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">HYPERSCALER CAPEX  ·  2024–2026E</text>
   <text x="1216" y="56" text-anchor="end" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">02 / 06</text>
 
-  <text x="64" y="106" font-family="{t.kicker_font}" font-size="12" font-weight="bold" letter-spacing="2" fill="{t.accent_ink}">01 · BIG-4 2026E GUIDANCE</text>
-  <text x="64" y="164" font-family="{t.display_font}" font-size="40" fill="{t.ink}">四大云厂商 2026E 合计 ~$740B</text>
-  <text x="820" y="138" font-family="{t.body_font}" font-size="14" fill="{t.text_secondary}">较 2024 年（$227B）扩张超 3.2 倍，</text>
-  <text x="820" y="162" font-family="{t.body_font}" font-size="14" fill="{t.text_secondary}">支出重心从 GPU 外溢至电网与液冷基建。</text>
-  <line x1="64" y1="196" x2="1216" y2="196" stroke="{t.line_subtle}" stroke-width="1"/>
+  <!-- Left 4 columns -->
+  <text x="64" y="138" font-family="{t.kicker_font}" font-size="12" font-weight="bold" letter-spacing="2" fill="{t.accent_ink}">01 · BIG-4 2026E GUIDANCE</text>
+  <text x="64" y="246" font-family="{t.num_font}" font-size="84" font-weight="300" fill="{t.accent_display}">$740B</text>
+  <text x="64" y="312" font-family="{t.display_font}" font-size="32" fill="{t.ink}">四大云厂商 2026E 合计</text>
+  <text x="64" y="366" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">较 2024 年（$227B）扩张超 3.2 倍，</text>
+  <text x="64" y="394" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">支出重心从 GPU 外溢至电网与液冷基建。</text>
 
-  <!-- 4 True-Scale Towers (Max 220B = 260px) -->
-  <text x="64" y="274" font-family="{t.num_font}" font-size="48" fill="{t.accent_display}">$220B</text>
-  <text x="64" y="304" font-family="{t.kicker_font}" font-size="14" font-weight="bold" fill="{t.ink}">Amazon 2026E</text>
-  <rect x="64" y="330" width="248" height="270" fill="{t.accent}"/>
+  <line x1="452" y1="126" x2="452" y2="594" stroke="{t.line}" stroke-width="1"/>
 
-  <text x="364" y="298" font-family="{t.num_font}" font-size="48" fill="{t.ink}">$200B</text>
-  <text x="364" y="328" font-family="{t.kicker_font}" font-size="14" font-weight="bold" fill="{t.text_secondary}">Alphabet 2026E</text>
-  <rect x="364" y="355" width="248" height="245" fill="{t.ink}"/>
+  <!-- Right 8 columns (True-Scale Horizontal Bars: Max $220B = 560px) -->
+  <text x="496" y="182" font-family="{t.kicker_font}" font-size="15" font-weight="bold" fill="{t.ink}">Amazon 2026E</text>
+  <rect x="496" y="198" width="560" height="22" fill="{t.accent}"/>
+  <text x="1216" y="216" text-anchor="end" font-family="{t.num_font}" font-size="28" fill="{t.accent_display}">$220B</text>
+  <line x1="496" y1="256" x2="1216" y2="256" stroke="{t.line_subtle}" stroke-width="1"/>
 
-  <text x="664" y="323" font-family="{t.num_font}" font-size="48" fill="{t.ink}">$180B</text>
-  <text x="664" y="353" font-family="{t.kicker_font}" font-size="14" font-weight="bold" fill="{t.text_secondary}">Microsoft 2026E</text>
-  <rect x="664" y="379" width="248" height="221" fill="{t.text_secondary}"/>
+  <text x="496" y="302" font-family="{t.kicker_font}" font-size="15" font-weight="bold" fill="{t.text_secondary}">Alphabet 2026E</text>
+  <rect x="496" y="318" width="509" height="22" fill="{t.ink}"/>
+  <text x="1216" y="336" text-anchor="end" font-family="{t.num_font}" font-size="28" fill="{t.ink}">$200B</text>
+  <line x1="496" y1="376" x2="1216" y2="376" stroke="{t.line_subtle}" stroke-width="1"/>
 
-  <text x="964" y="372" font-family="{t.num_font}" font-size="48" fill="{t.ink}">$140B</text>
-  <text x="964" y="402" font-family="{t.kicker_font}" font-size="14" font-weight="bold" fill="{t.text_secondary}">Meta 2026E</text>
-  <rect x="964" y="428" width="252" height="172" fill="{t.text_helper}"/>
+  <text x="496" y="422" font-family="{t.kicker_font}" font-size="15" font-weight="bold" fill="{t.text_secondary}">Microsoft 2026E</text>
+  <rect x="496" y="438" width="458" height="22" fill="{t.text_secondary}"/>
+  <text x="1216" y="456" text-anchor="end" font-family="{t.num_font}" font-size="28" fill="{t.ink}">$180B</text>
+  <line x1="496" y1="496" x2="1216" y2="496" stroke="{t.line_subtle}" stroke-width="1"/>
+
+  <text x="496" y="542" font-family="{t.kicker_font}" font-size="15" font-weight="bold" fill="{t.text_secondary}">Meta 2026E</text>
+  <rect x="496" y="558" width="356" height="22" fill="{t.text_helper}"/>
+  <text x="1216" y="576" text-anchor="end" font-family="{t.num_font}" font-size="28" fill="{t.ink}">$140B</text>
 
   <line x1="64" y1="636" x2="1216" y2="636" stroke="{t.line_subtle}" stroke-width="1"/>
   <text x="64" y="672" font-family="{t.kicker_font}" font-size="11.5" fill="{t.text_helper}">Source: Company 2026 CapEx Guidance Midpoints (Amazon ~$220B, Alphabet $195–205B, Microsoft $170–190B, Meta $135–145B).</text>
@@ -136,92 +142,56 @@ def write_svgs(svg_dir: Path, style_name: str) -> None:
   <text x="64" y="672" font-family="{t.kicker_font}" font-size="11.5" fill="{t.text_helper}">Source: International Energy Agency (IEA) Energy &amp; AI Report; 2030 incremental demand roughly equals Japan's total annual electricity use.</text>
 </svg>"""
 
-    # Slide 4: Tech Spec Sheet (3 Mega KPIs + 3-column Hairline Architecture Breakdown)
+    # Slide 4: Low-Density Breathing Anchor (132 kW Giant Numeral + 2 Concise Conclusions, >=50% Whitespace)
     s4 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <rect width="1280" height="720" fill="{t.paper}"/>
   <text x="64" y="56" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">THERMAL WALL  ·  NVIDIA GB200 NVL72</text>
   <text x="1216" y="56" text-anchor="end" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">04 / 06</text>
 
-  <text x="64" y="106" font-family="{t.kicker_font}" font-size="12" font-weight="bold" letter-spacing="2" fill="{t.accent_ink}">03 · RACK POWER DENSITY &amp; DLC</text>
-  <text x="64" y="164" font-family="{t.display_font}" font-size="40" fill="{t.ink}">GB200 NVL72 跨过 40 kW 纯风冷物理极限</text>
-  <line x1="64" y1="196" x2="1216" y2="196" stroke="{t.ink}" stroke-width="2"/>
+  <text x="64" y="138" font-family="{t.kicker_font}" font-size="12" font-weight="bold" letter-spacing="2" fill="{t.accent_ink}">03 · RACK POWER DENSITY &amp; DLC</text>
+  <text x="64" y="328" font-family="{t.num_font}" font-size="136" font-weight="300" fill="{t.accent_display}">132 kW</text>
 
-  <!-- 3 Mega KPIs -->
-  <text x="64" y="236" font-family="{t.kicker_font}" font-size="12" letter-spacing="1.5" fill="{t.text_helper}">MAX RACK POWER</text>
-  <text x="64" y="316" font-family="{t.num_font}" font-size="68" fill="{t.accent_display}">132 kW</text>
-  <text x="64" y="352" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">较 H100 风冷上限（40 kW）跃迁 3×</text>
-
-  <line x1="448" y1="216" x2="448" y2="370" stroke="{t.line_subtle}" stroke-width="1"/>
-  <text x="476" y="236" font-family="{t.kicker_font}" font-size="12" letter-spacing="1.5" fill="{t.text_helper}">RACK WEIGHT</text>
-  <text x="476" y="316" font-family="{t.num_font}" font-size="68" fill="{t.ink}">1.36 t</text>
-  <text x="476" y="352" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">单机柜超重，需混凝土楼板加固</text>
-
-  <line x1="832" y1="216" x2="832" y2="370" stroke="{t.line_subtle}" stroke-width="1"/>
-  <text x="860" y="236" font-family="{t.kicker_font}" font-size="12" letter-spacing="1.5" fill="{t.text_helper}">DLC TARGET PUE</text>
-  <text x="860" y="316" font-family="{t.num_font}" font-size="68" fill="{t.ink}">1.10–1.20</text>
-  <text x="860" y="352" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">传统风冷为 1.50–1.60，寄生功耗大幅下降</text>
-
-  <line x1="64" y1="392" x2="1216" y2="392" stroke="{t.line_subtle}" stroke-width="1"/>
-
-  <!-- 3 Bottom Architecture Columns -->
-  <line x1="64" y1="456" x2="420" y2="456" stroke="{t.line}" stroke-width="1"/>
-  <text x="64" y="486" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.text_helper}">LEGACY AIR · 5–10 KW</text>
-  <text x="64" y="522" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">标准架空地板送风，PUE 1.50–1.60，</text>
-  <text x="64" y="548" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">风扇寄生功耗高，无法承接高密 AI。</text>
-
-  <line x1="462" y1="456" x2="818" y2="456" stroke="{t.line}" stroke-width="1"/>
-  <text x="462" y="486" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.text_helper}">HIGH-DENSITY AIR · UP TO 40 KW</text>
-  <text x="462" y="522" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">冷通道封闭与高风量送风已逼近</text>
-  <text x="462" y="548" font-family="{t.body_font}" font-size="15" fill="{t.text_secondary}">纯风冷热密度物理上限。</text>
-
-  <line x1="860" y1="456" x2="1216" y2="456" stroke="{t.accent}" stroke-width="2.5"/>
-  <text x="860" y="486" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.accent_ink}">DIRECT LIQUID COOLING · 120–132 KW</text>
-  <text x="860" y="522" font-family="{t.body_font}" font-size="15" fill="{t.ink}">1,200W 芯片冷板 + 250kW+ 机柜内</text>
-  <text x="860" y="548" font-family="{t.body_font}" font-size="15" fill="{t.ink}">CDU 闭环换热，成为新建智算标配。</text>
+  <line x1="64" y1="376" x2="480" y2="376" stroke="{t.accent}" stroke-width="2"/>
+  <text x="64" y="438" font-family="{t.display_font}" font-size="38" fill="{t.ink}">GB200 NVL72 跨过 40 kW 纯风冷物理极限</text>
+  <text x="64" y="492" font-family="{t.body_font}" font-size="18" fill="{t.text_secondary}">直接液冷（DLC，目标 PUE 1.10–1.20）与 250kW+ 机柜内 CDU 成为新建智算标配。</text>
 
   <line x1="64" y1="636" x2="1216" y2="636" stroke="{t.line_subtle}" stroke-width="1"/>
   <text x="64" y="672" font-family="{t.kicker_font}" font-size="11.5" fill="{t.text_helper}">Source: NVIDIA GB200 NVL72 (36 Grace CPUs + 72 B200 GPUs) &amp; Supermicro CDU Engineering Specifications.</text>
 </svg>"""
 
-    # Slide 5: Duo Compare (Two-Column Swiss Grid + Center Hairline)
+    # Slide 5: 5:7 Asymmetric Spatial Bifurcation (Left 5 cols: Training; Right 7 cols: Edge Inference)
     s5 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <rect width="1280" height="720" fill="{t.paper}"/>
   <text x="64" y="56" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">SPATIAL BIFURCATION  ·  TRAINING VS. INFERENCE</text>
   <text x="1216" y="56" text-anchor="end" font-family="{t.kicker_font}" font-size="11.5" letter-spacing="1.5" fill="{t.text_helper}">05 / 06</text>
 
   <text x="64" y="106" font-family="{t.kicker_font}" font-size="12" font-weight="bold" letter-spacing="2" fill="{t.accent_ink}">04 · WORKLOAD ARCHITECTURE SPLIT</text>
-  <text x="64" y="164" font-family="{t.display_font}" font-size="40" fill="{t.ink}">算力选址分化：训练追逐低电价，推理贴近延迟圈</text>
-  <line x1="64" y1="196" x2="1216" y2="196" stroke="{t.line_subtle}" stroke-width="1"/>
+  <text x="64" y="164" font-family="{t.display_font}" font-size="40" fill="{t.ink}">算力选址分化，训练追逐低电价而推理贴近延迟圈</text>
 
-  <line x1="640" y1="220" x2="640" y2="604" stroke="{t.line}" stroke-width="1"/>
+  <line x1="516" y1="220" x2="516" y2="604" stroke="{t.line}" stroke-width="1"/>
 
-  <!-- Left Half -->
+  <!-- Left 5 cols -->
   <text x="64" y="256" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.accent_ink}">01 · ENERGY-FIRST TRAINING</text>
-  <text x="64" y="318" font-family="{t.display_font}" font-size="42" fill="{t.ink}">训练大基地集约化</text>
-  <text x="64" y="370" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">对端到端网络延迟不敏感，优先布局北欧水电、</text>
-  <text x="64" y="398" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">北美核电重启带及中国西算绿电枢纽，按 132 kW</text>
-  <text x="64" y="426" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">液冷与 1.15 PUE 原生建设。</text>
+  <text x="64" y="314" font-family="{t.display_font}" font-size="36" fill="{t.ink}">训练大基地集约化</text>
+  <text x="64" y="366" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">对端到端网络延迟不敏感，优先布局</text>
+  <text x="64" y="394" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">北欧水电、北美核电与西算绿电枢纽。</text>
 
-  <line x1="64" y1="484" x2="580" y2="484" stroke="{t.line_subtle}" stroke-width="1"/>
-  <text x="64" y="544" font-family="{t.num_font}" font-size="40" fill="{t.accent_display}">100–500 MW</text>
-  <text x="64" y="576" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">单体园区并网规模</text>
+  <line x1="64" y1="454" x2="472" y2="454" stroke="{t.line_subtle}" stroke-width="1"/>
+  <text x="64" y="514" font-family="{t.num_font}" font-size="38" fill="{t.accent_display}">100–500 MW</text>
+  <text x="64" y="546" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">单体园区并网规模 · &lt;$0.04/kWh</text>
 
-  <text x="348" y="544" font-family="{t.num_font}" font-size="40" fill="{t.ink}">&lt;$0.04/kWh</text>
-  <text x="348" y="576" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">长期清洁电力 PPA 目标</text>
+  <!-- Right 7 cols -->
+  <text x="564" y="256" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.text_secondary}">02 · LATENCY-FIRST INFERENCE</text>
+  <text x="564" y="314" font-family="{t.display_font}" font-size="38" fill="{t.ink}">一线城市边缘推理</text>
+  <text x="564" y="366" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">贴近美东、伦敦、东京、北上广深等核心集群，用机柜级 CDU 改造</text>
+  <text x="564" y="394" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">存量风冷机房，绕开漫长的新增主干电网并网审批。</text>
 
-  <!-- Right Half -->
-  <text x="692" y="256" font-family="{t.kicker_font}" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="{t.text_secondary}">02 · LATENCY-FIRST INFERENCE</text>
-  <text x="692" y="318" font-family="{t.display_font}" font-size="42" fill="{t.ink}">一线城市边缘推理</text>
-  <text x="692" y="370" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">贴近美东、伦敦、东京、北上广深等核心集群，</text>
-  <text x="692" y="398" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">用机柜级 CDU 改造存量风冷机房，绕开漫长的</text>
-  <text x="692" y="426" font-family="{t.body_font}" font-size="15.5" fill="{t.text_secondary}">新增主干电网并网审批。</text>
+  <line x1="564" y1="454" x2="1216" y2="454" stroke="{t.line_subtle}" stroke-width="1"/>
+  <text x="564" y="514" font-family="{t.num_font}" font-size="40" fill="{t.ink}">&lt;20 ms</text>
+  <text x="564" y="546" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">实时 Agent 交互延迟 SLA</text>
 
-  <line x1="692" y1="484" x2="1216" y2="484" stroke="{t.line_subtle}" stroke-width="1"/>
-  <text x="692" y="544" font-family="{t.num_font}" font-size="40" fill="{t.ink}">&lt;20 ms</text>
-  <text x="692" y="576" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">实时 Agent 交互延迟 SLA</text>
-
-  <text x="932" y="544" font-family="{t.num_font}" font-size="40" fill="{t.accent_display}">2–3× CDU</text>
-  <text x="932" y="576" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">存量风冷机房改造密度</text>
+  <text x="876" y="514" font-family="{t.num_font}" font-size="40" fill="{t.accent_display}">2–3× CDU</text>
+  <text x="876" y="546" font-family="{t.body_font}" font-size="13.5" fill="{t.text_helper}">存量风冷机房改造密度</text>
 
   <line x1="64" y1="636" x2="1216" y2="636" stroke="{t.line_subtle}" stroke-width="1"/>
   <text x="64" y="672" font-family="{t.kicker_font}" font-size="11.5" fill="{t.text_helper}">Analytical synthesis based on IEA grid interconnection timelines and hyperscale AI deployment patterns.</text>

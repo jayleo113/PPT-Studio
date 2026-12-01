@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.assets.router import render_trend_panel_from_dataset
+from engine.design.styles import resolve_style_for_design_system
 from engine.pptx.ir_compiler import compile_ir_to_deck_spec
 from engine.pptx.template_manager import patch_east_asian_fonts
 from engine.rendering.render import render_deck
@@ -137,7 +138,11 @@ class ProjectOrchestrator:
                     project_context={"design_system_id": ds_id},
                 )
                 if req.get("generator") == "trend_panel" and req.get("dataset_id") in datasets_by_id:
-                    render_trend_panel_from_dataset(datasets_by_id[req["dataset_id"]], out_path)
+                    render_trend_panel_from_dataset(
+                        datasets_by_id[req["dataset_id"]],
+                        out_path,
+                        style_name=resolve_style_for_design_system(ds_id),
+                    )
                 elif req.get("existing_path") and Path(req["existing_path"]).exists():
                     out_path = Path(req["existing_path"])
                 asset_rebuilt += 1

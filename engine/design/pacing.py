@@ -1,8 +1,42 @@
-"""Duration-to-volume pacing and slide-count fitting model for PPT-Studio."""
+"""Duration-to-volume pacing, slide-count fitting, and sawtooth layout rhythm model."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+
+LAYOUT_ARCHETYPES: dict[str, dict] = {
+    "hero_statement": {
+        "density": "low",
+        "whitespace_min": 0.55,
+        "max_on_screen_chars": 60,
+    },
+    "kpi_anchor": {
+        "density": "low",
+        "whitespace_min": 0.50,
+        "max_on_screen_chars": 90,
+    },
+    "editorial_pullquote": {
+        "density": "low",
+        "whitespace_min": 0.50,
+        "max_on_screen_chars": 110,
+    },
+    "asymmetric_split_4_8": {
+        "density": "medium",
+        "whitespace_min": 0.38,
+        "max_on_screen_chars": 150,
+    },
+    "process_flow": {
+        "density": "medium",
+        "whitespace_min": 0.35,
+        "max_on_screen_chars": 155,
+    },
+    "data_matrix_spread": {
+        "density": "high",
+        "whitespace_min": 0.30,
+        "max_on_screen_chars": 165,
+    },
+}
 
 
 @dataclass(frozen=True)
@@ -79,8 +113,77 @@ PACING_PROFILES: dict[str, PacingProfile] = {
 }
 
 
+def plan_slide_rhythm(content_slide_count: int, deck_type: str = "political_civic") -> list[dict]:
+    """Generate a sawtooth density & layout archetype plan for content slides.
+
+    Guarantees:
+    - Adjacent slides never repeat the same layout_archetype.
+    - No two consecutive high-density slides.
+    - Every 4 content slides includes at least 1 low-density breathing anchor (>=50% whitespace).
+    """
+    if content_slide_count <= 0:
+        return []
+
+    low_cycle = ["kpi_anchor", "editorial_pullquote", "hero_statement"]
+    med_cycle = ["asymmetric_split_4_8", "process_flow"]
+    high_arch = "data_matrix_spread"
+
+    # Sawtooth pattern per 4-slide window: medium -> high -> low (breather) -> medium
+    # For tech_launch, favor more low/medium breathers
+    if deck_type == "tech_launch":
+        pattern = ["low", "medium", "low", "high"]
+    else:
+        pattern = ["medium", "high", "low", "medium"]
+
+    plan: list[dict] = []
+    low_i = 0
+    med_i = 0
+    prev_arch = ""
+    prev_density = ""
+
+    for idx in range(content_slide_count):
+        target_density = pattern[idx % 4]
+        # Guard against consecutive high-density slides
+        if prev_density == "high" and target_density == "high":
+            target_density = "low"
+
+        if target_density == "low":
+            arch = low_cycle[low_i % len(low_cycle)]
+            low_i += 1
+            if arch == prev_arch:
+                arch = low_cycle[low_i % len(low_cycle)]
+                low_i += 1
+        elif target_density == "high":
+            arch = high_arch
+            if arch == prev_arch:
+                arch = med_cycle[med_i % len(med_cycle)]
+                med_i += 1
+                target_density = "medium"
+        else:
+            arch = med_cycle[med_i % len(med_cycle)]
+            med_i += 1
+            if arch == prev_arch:
+                arch = med_cycle[med_i % len(med_cycle)]
+                med_i += 1
+
+        meta = LAYOUT_ARCHETYPES[arch]
+        plan.append(
+            {
+                "content_index": idx + 1,
+                "layout_archetype": arch,
+                "density": meta["density"],
+                "whitespace_min": meta["whitespace_min"],
+                "max_on_screen_chars": meta["max_on_screen_chars"],
+            }
+        )
+        prev_arch = arch
+        prev_density = meta["density"]
+
+    return plan
+
+
 def fit_deck_volume(deck_type: str, duration_minutes: float) -> dict:
-    """Fit recommended slide counts, chapter structure, and spoken script length to target duration."""
+    """Fit recommended slide counts, chapter structure, spoken budget, and sawtooth rhythm."""
     if deck_type not in PACING_PROFILES:
         raise KeyError(f"Unknown deck_type '{deck_type}'. Available: {', '.join(PACING_PROFILES)}")
     if duration_minutes <= 0:
@@ -90,7 +193,6 @@ def fit_deck_volume(deck_type: str, duration_minutes: float) -> dict:
     total_sec = duration_minutes * 60.0
     effective_sec = total_sec * p.buffer_ratio
 
-    # Short decks (<5 min) use fewer chapters to avoid transition overhead eating the speech.
     if duration_minutes < 4.5:
         chapters = 2
     elif duration_minutes < 7.0:
@@ -98,7 +200,6 @@ def fit_deck_volume(deck_type: str, duration_minutes: float) -> dict:
     else:
         chapters = p.default_chapters
 
-    # Structural slides: cover(1) + toc(1 if >=4min) + transitions(chapters if >=4min) + closing(1)
     include_toc_and_transitions = duration_minutes >= 4.0
     structural_slides = (1 + 1 + chapters + 1) if include_toc_and_transitions else 2
     structural_budget_sec = structural_slides * p.structural_sec
@@ -130,4 +231,5 @@ def fit_deck_volume(deck_type: str, duration_minutes: float) -> dict:
         "spoken_chars_range": [spoken_chars_min, spoken_chars_max],
         "recommended_spoken_chars": spoken_chars_optimal,
         "sec_per_content_slide_range": [p.content_sec_min, p.content_sec_max],
+        "recommended_rhythm": plan_slide_rhythm(content_optimal, deck_type),
     }
