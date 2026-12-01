@@ -10,6 +10,7 @@ description: Script-first, first-principles native PowerPoint production toolkit
 **铁律：未通过文本阶段（`narrative_plan.json` + 预审），严禁开始画任何一页 SVG。**
 
 1. **Step 1 · 先写全篇论证与口播总稿（`narrative_plan.json`）**：
+   - **先读反 AI 文案规范**：动手写稿前必须完整读取 `skills/ppt-studio/anti_ai_copywriting.md`，封杀翻案腔（`不是…而是…` / `不仅…更…`）、机械承接词重复和段尾拔高。
    - **定演示模式**：默认采用 **Mode B · 展示读稿型**（适合课堂汇报、时政分享、课题答辩、跨人代讲）。屏上文字必须**逻辑自洽、可直接顺口念出**，禁用无主语碎片词条（如 `毫秒级匹配 · 全覆盖`）和未解释的英文缩写。
    - **定立论型目录与因果过渡（≥5 页默认标配）**：
      - 目录页必须直接亮出 3–4 步**“前提 → 矛盾 → 破局 → 归因”**的核心判断，严禁“时代之变/算法之智”等四字空话或纯百科题目。

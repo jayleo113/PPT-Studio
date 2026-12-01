@@ -119,15 +119,15 @@ def test_validator_and_anti_ai_critic_v2(tmp_path: Path) -> None:
                         "role": "content",
                         "claim": "第一重道理：坚持以人民为中心",
                         "layout_archetype": "kpi_anchor",
-                        "reasoning_lines": ["通过数字化组合拳全面提升底层逻辑"],
-                        "speaker_notes": "正文一",
+                        "reasoning_lines": ["算力竞赛拼的不仅是芯片参数，更是电网底座"],
+                        "speaker_notes": "值得注意的是，这里标志着行业开启了新篇章。",
                         "spoken_bridge": "承接",
                     },
                     {
                         "role": "closing",
                         "claim": "结语",
                         "layout_archetype": "kpi_anchor",
-                        "speaker_notes": "致谢",
+                        "speaker_notes": "值得注意的是，大家再看这里。",
                     },
                 ],
             },
@@ -140,7 +140,9 @@ def test_validator_and_anti_ai_critic_v2(tmp_path: Path) -> None:
     rules = {i["rule"] for i in res["issues"]}
     assert "repeated-colon-label-cliche" in rules
     assert "repeated-adjacent-layout-archetype" in rules
-    assert "empty-buzzword" in rules
+    assert "ai-antithesis-cliche" in rules
+    assert "ai-mechanical-transition" in rules
+    assert "ai-grandiose-elevation" in rules
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)

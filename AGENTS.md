@@ -6,7 +6,7 @@
 
 ## 1. Script-First 文本工程：先立论成稿，后画 SVG
 
-**严禁一上来就写 SVG 坐标凑字！** 必须先产出 `narrative_plan.json`（全篇论证骨架 + 口播逐字稿），通过 `narrative_validator.py` 文本对抗性预审后，再从中提取每页文本去画 SVG。
+**严禁一上来就写 SVG 坐标凑字！** 生成 `narrative_plan.json` 前，**必须先完整读取 `skills/ppt-studio/anti_ai_copywriting.md`**，严格执行其中的 7 条反 AI 构式禁令与两步对抗自审，通过 `narrative_validator.py` 文本对抗性预审后，再从中提取每页文本去画 SVG。
 
 1. **演示模式分级（默认启用 Mode B · 展示读稿型）**：
    - **Mode B · 展示读稿型（默认）**：适用于课堂汇报、时政分享、课题答辩、跨人代讲。**屏上文本必须逻辑自洽（Self-Contained）**：

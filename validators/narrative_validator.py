@@ -119,6 +119,9 @@ EMPTY_BUZZWORDS = (
 )
 
 COLON_LABEL_RE_STR = r"^(?:\d{1,2}\s*[·.\s]*)?[\u4e00-\u9fff]{2,6}\s*[:：]\s*\S+"
+ANTITHESIS_RE_STR = r"(?:不是[^。；\n]{1,25}而是|不仅[^。；\n]{1,25}更|与其说[^。；\n]{1,20}不如说)"
+MECHANICAL_TRANSITIONS = ("这也解释了", "由此可见", "从这个角度看", "综上所述", "值得注意的是")
+GRANDIOSE_ELEVATIONS = ("标志着", "开启了新篇章", "具有深远意义", "注入新动能")
 
 
 def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
@@ -143,8 +146,10 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
 
     claims: list[str] = []
     colon_label_slides: list[int] = []
+    mech_transition_counts: dict[str, int] = {m: 0 for m in MECHANICAL_TRANSITIONS}
     prev_arch = ""
     colon_re = re.compile(COLON_LABEL_RE_STR)
+    antithesis_re = re.compile(ANTITHESIS_RE_STR)
     for idx, s in enumerate(slides, start=1):
         role = s.get("role", "content")
         claim = s.get("claim", "").strip()
@@ -208,6 +213,43 @@ def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
 
         if re.search(r"\d,\d{3}亿", combined_text):
             issues.append(NarrativeIssue(idx, "critical", "unintuitive-cjk-number", f"Slide {idx} formats large Chinese unit with English comma (e.g. '1,087亿'); write '1087 亿' instead."))
+
+        antithesis_hit = antithesis_re.search(" ".join([claim, *reasoning, notes]))
+        if antithesis_hit:
+            issues.append(
+                NarrativeIssue(
+                    idx,
+                    "warning",
+                    "ai-antithesis-cliche",
+                    f"Slide {idx} uses negation-parallelism cliché ('{antithesis_hit.group(0)}'); state the mechanism directly.",
+                )
+            )
+
+        for gd in GRANDIOSE_ELEVATIONS:
+            if gd in combined_text:
+                issues.append(
+                    NarrativeIssue(
+                        idx,
+                        "warning",
+                        "ai-grandiose-elevation",
+                        f"Slide {idx} ends/elevates with grandiose cliché '{gd}'; let the facts stand on their own.",
+                    )
+                )
+
+        for mt in MECHANICAL_TRANSITIONS:
+            if mt in notes or mt in bridge:
+                mech_transition_counts[mt] += 1
+
+    for mt, cnt in mech_transition_counts.items():
+        if cnt >= 2:
+            issues.append(
+                NarrativeIssue(
+                    "deck",
+                    "warning",
+                    "ai-mechanical-transition",
+                    f"Mechanical transition phrase '{mt}' repeats {cnt} times across slides; vary natural spoken transitions.",
+                )
+            )
 
     if len(colon_label_slides) >= 2:
         issues.append(
