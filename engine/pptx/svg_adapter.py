@@ -183,6 +183,8 @@ def compile_svgs_to_pptx(
     out_pptx: str | Path | None = None,
     primary_language: str = "zh-CN",
     ea_font: str = "Noto Sans SC",
+    narrative_path: str | Path | None = None,
+    export_script: bool = True,
 ) -> dict:
     """Normalize SVG fonts, apply hybrid fallback for complex filters/gradients, compile to DrawingML PPTX, and patch <a:ea>."""
     if not is_svg_to_pptx_available():
@@ -240,8 +242,22 @@ def compile_svgs_to_pptx(
             shutil.rmtree(staging_dir, ignore_errors=True)
 
     ok = proc.returncode == 0 and out_path.exists()
+    notes_result = None
+    script_result = None
     if ok:
         patch_east_asian_fonts(out_path, ea_font)
+        plan_candidate = Path(narrative_path).resolve() if narrative_path else (project_dir / "narrative_plan.json")
+        if plan_candidate.exists():
+            from engine.pptx.script_exporter import (
+                apply_speaker_notes_to_pptx,
+                export_speaker_scripts,
+                load_narrative_plan,
+            )
+
+            plan = load_narrative_plan(plan_candidate)
+            notes_result = apply_speaker_notes_to_pptx(out_path, plan)
+            if export_script:
+                script_result = export_speaker_scripts(plan, out_path.parent)
 
     return {
         "status": "ok" if ok else "failed",
@@ -249,6 +265,8 @@ def compile_svgs_to_pptx(
         "fonts_normalized_files": fonts_normalized,
         "hybrid_slides": hybrid_slides,
         "ea_font_patched": ea_font if ok else None,
+        "notes": notes_result,
+        "scripts": script_result,
         "out_pptx": str(out_path),
         "stdout_tail": "\n".join(proc.stdout.strip().splitlines()[-8:]),
         "stderr": proc.stderr.strip()[:300],

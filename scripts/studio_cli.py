@@ -19,7 +19,7 @@ from engine.pptx.template_adapter import revise_single_slide
 from engine.pptx.template_manager import inspect_template, patch_east_asian_fonts
 from engine.rendering.render import render_deck
 from validators.anti_ai_critic import analyze_anti_ai
-from validators.narrative_validator import validate_narrative
+from validators.narrative_validator import validate_narrative, validate_narrative_plan
 from validators.qa_validator import run_qa
 from validators.rubric_scorer import score_deck
 
@@ -99,13 +99,21 @@ def main() -> None:
     p_styles = sub.add_parser("styles", help="List available Style A (magazine) & Style B (swiss) presets, or inspect one")
     p_styles.add_argument("--name", default=None, help="Optional style name to inspect full tokens")
 
-    p_svg = sub.add_parser("svg-build", help="Compile SVG slides -> native DrawingML .pptx (+ optional COM render & overflow check)")
+    p_svg = sub.add_parser("svg-build", help="Compile SVG slides -> native DrawingML .pptx (+ optional notes/script, COM render & overflow check)")
     p_svg.add_argument("--project", required=True, type=Path)
     p_svg.add_argument("--svg-subdir", default="svg")
     p_svg.add_argument("--out", required=True, type=Path)
+    p_svg.add_argument("--narrative", type=Path, default=None, help="Optional narrative_plan.json to validate, inject Speaker Notes, and export scripts")
     p_svg.add_argument("--render", action="store_true", help="Also render PNGs + contact_sheet via PowerPoint COM")
     p_svg.add_argument("--check-overflow", action="store_true", help="Run PowerPoint COM measure_overflow.ps1 after build")
     p_svg.add_argument("--no-com", action="store_true")
+
+    p_plan = sub.add_parser("validate-plan", help="Run adversarial pre-SVG text audit on narrative_plan.json")
+    p_plan.add_argument("--plan", required=True, type=Path)
+
+    p_fit = sub.add_parser("fit", help="Fit slide count and spoken word budget for deck_type & duration")
+    p_fit.add_argument("--type", required=True, choices=["political_civic", "academic_defense", "business_finance", "engineering_data", "tech_launch"])
+    p_fit.add_argument("--minutes", required=True, type=float)
 
     args = parser.parse_args()
 
@@ -188,9 +196,32 @@ def main() -> None:
             print(json.dumps(t.__dict__, indent=2, ensure_ascii=False))
         else:
             print(json.dumps(list_styles(), indent=2, ensure_ascii=False))
+    elif args.command == "fit":
+        from engine.design.pacing import fit_deck_volume
+
+        print(json.dumps(fit_deck_volume(args.type, args.minutes), indent=2, ensure_ascii=False))
+    elif args.command == "validate-plan":
+        res = validate_narrative_plan(args.plan)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if res["status"] != "PASS":
+            raise SystemExit(1)
     elif args.command == "svg-build":
-        comp = compile_svgs_to_pptx(args.project, svg_subdir=args.svg_subdir, out_pptx=args.out)
+        plan_path = args.narrative or (args.project / "narrative_plan.json")
+        plan_audit = None
+        if plan_path.exists():
+            plan_audit = validate_narrative_plan(plan_path)
+            if plan_audit["status"] != "PASS":
+                print(json.dumps({"plan_audit": plan_audit}, indent=2, ensure_ascii=False))
+                raise SystemExit(1)
+        comp = compile_svgs_to_pptx(
+            args.project,
+            svg_subdir=args.svg_subdir,
+            out_pptx=args.out,
+            narrative_path=plan_path if plan_path.exists() else None,
+        )
         result: dict = {"compile": comp}
+        if plan_audit is not None:
+            result["plan_audit"] = plan_audit
         if args.render and comp.get("status") == "ok":
             previews_dir = args.out.parent / "previews"
             result["render"] = render_deck(args.out, previews_dir, prefer_com=not args.no_com)

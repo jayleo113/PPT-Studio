@@ -1,39 +1,49 @@
 ---
 name: ppt-studio
-description: Thinking framework and native PowerPoint production toolkit. Guides the agent from audience/evidence clarity to free-form visual composition (SVG->DrawingML, native charts/tables, or photography), safe Windows typography/colors, and real PowerPoint COM visual inspection.
+description: Script-first, first-principles native PowerPoint production toolkit. Guides the agent from narrative argumentation & speakable copy validation to free-form visual composition (with style-matched TOC & section transitions, SVG->DrawingML, native charts/tables, speaker notes + .docx/.md script export) and real PowerPoint COM visual inspection.
 ---
 
 # PPT-Studio 思考与制作指南
 
-## 思考流程（先想清楚，再挑工具）
+## 核心工作流：先成稿立论，后视觉排版（Script-First, Slide-Second）
 
-1. **定主线与 4 层信息层级（Action Title + Assertion-Evidence）**：
-   - **L1 论点标题**：每页主标题必须是完整观点句（回答“所以呢？”），严禁用“市场现状”“实体基建支撑”等抽象名词当标题；所有页 L1 连读即完整逻辑链。
-   - **去报告化铁律**：① 封面副标题不堆砌多概念；② 禁止把解释性文字凑成 `A + B = C` 假公式；③ 砍掉“激发…活力”“协同演进”等空泛公文词与“课堂展示/约 XX 分钟”元标签；④ 正文每条 ≤16 字，把完整解释留给口头演讲，数据必须联网核验并标明出处。
-2. **自由选构图，不填死板框**：
-   - **视觉/排版/信息图页（默认首选）**：直接设计 1280×720 SVG（杂志编辑风、时间轴、架构分流、对比表均可），通过 `engine/pptx/svg_adapter.py` 编译为**原生可编辑 DrawingML**（自动映射安全字体并注入 `<a:ea>`）。
-   - **按 PPT 类型决定配图密度（先分类，再配图，宁缺毋滥）**：
-     - **时事政治 / 思政民生（40%–60% 配图）**：**严禁 AI 生图**，必须选用真实新闻/开源摄影图（城市建设、劳动者、民生现场），拒绝廉价红绸贴纸。
-     - **科技产品 / 发布会（60%–80% 配图）**：产品渲染大片、剖面/实景图为主视觉。
-     - **商业财经 / 工程数据 / 学术科研（10%–30% 配图）**：仅封面/场景锚点用图；数据图表、三线表与算法架构页**严禁铺背景照片**。
-     - **混排与取图**：优先**半屏分栏**，全屏叠字加暗色遮罩（`fill-opacity: 0.72–0.86`）；先查 `engine/assets/cache.py`，遇 429 限流改用高密度信息图并如实告知。
-   - **强数据可编辑页**：需要交付后直接在 Excel/PPT 内改数时，使用 `engine/pptx/builder.mjs` 生成原生图表/瀑布图/表格（深底页须同步切换 `axisLabelColor` / `legendColor`）。
-3. **自动选定 Style 与字体阶梯（默认由 AI 自主决策，不要让用户选，见 `engine/design/styles.py`）**：
-   - **Style A · 电子杂志风**（商业/行业观察选 `kraft-paper`/`ink-classic`，科研选 `indigo-porcelain`，能源/生态选 `forest-ink`，设计/人文选 `dune`）：全套 `Noto Sans SC` 字重阶梯（`Black` 标题 / `Medium` 小标 / 常规或 `Light` 正文）+ `Segoe UI` 数字（最多 2 种字体，避免黑体正文混宋体数字）。
-   - **Style B · 瑞士国际主义**（AI/科技/数据默认 `ikb`，工业/硬核选 `safety-orange`，消费/创意选 `lemon`/`lemon-green`）：遵循**“越大越细、越小越粗”**——超大标题与巨数用 `Noto Sans SC Thin`/`Light` 与 `Segoe UI Light`，正文 `Noto Sans SC`，小标签 `Segoe UI Semibold`；纸白 `#FAFAF8` + 单一高饱和锚点色（小字自动用加深版 `accent_ink` 保证可读）。
-   - **字号级差铁律（`1280×720` SVG 有 `0.75×` 缩放，必须按 `px = pt × 1.333` 放大写）**：封面 `76px`｜巨号 KPI `68–80px`｜内页 L1 论点标题 `40–44px`｜L2 小标题 `24–26px`｜L3 正文 `20–22px`（即 PPT `15–16.5pt`）｜眉题 `16px`｜来源 `14px`。用 `1px` 发丝线与 35–45% 负空间组织层级。
-4. **3 步极短闭环（协同不拖沓）**：
-   - **Step 1（定调与取料）**：`probe` + `styles` 选风格；需配图时先查 `engine/assets/cache.py`（命中直接复用，若生图遇 429 限流则立即改用高密度信息图或几何构图，禁止静默降级）。
-   - **Step 2（创作与一键编译质检）**：自由设计 1280×720 SVG（复杂渐变/滤镜由 `svg_adapter.py` 自动 2× 混合保真、文字保留原生可编辑），跑一条 `svg-build --render --check-overflow` 完成编译 + 渲染 + 溢出检测。
-   - **Step 3（对抗性自我验收，不达标不交稿）**：查看 `contact_sheet.png` 与关键页 PNG，逐页过 4 条硬杠：① **文本减法**（封面无 KPI/口号、全 L1 观点句、删掉无损信息的冗余字）；② **字号与字体**（折算后正文 ≥14pt、KPI ≥1.5× 标题、无扁平宋体回退）；③ **图像真实与干净**（时政民生 0 AI 图、无糊图/遮罩断层、不压数据图）；④ **3 秒焦点与留白**。零溢出 ≠ 合格，发现任何细节瑕疵直接改单页 SVG 重跑。
+**铁律：未通过文本阶段（`narrative_plan.json` + 预审），严禁开始画任何一页 SVG。**
+
+1. **Step 1 · 先写全篇论证与口播总稿（`narrative_plan.json`）**：
+   - **定演示模式**：默认采用 **Mode B · 展示读稿型**（适合课堂汇报、时政分享、课题答辩、跨人代讲）。屏上文字必须**逻辑自洽、可直接顺口念出**，禁用无主语碎片词条（如 `毫秒级匹配 · 全覆盖`）和未解释的英文缩写。
+   - **定立论型目录与因果过渡（≥5 页默认标配）**：
+     - 目录页必须直接亮出 3–4 步**“前提 → 矛盾 → 破局 → 归因”**的核心判断，严禁“时代之变/算法之智”等四字空话或纯百科题目。
+     - 每章前配 1 张与当前 `StyleTokens` 完全同源的过渡页（用 `engine/design/structural_slides.py` 生成），包含进度指示、章号、核心判断与承上启下引子。
+   - **每页文本 4 要素强契约**：`claim`（完整观点句，全篇串联成因果链）+ `reasoning_lines`（2–3 条可直读因果陈述句）+ `evidence_with_scope`（带时间/主体/范围口径的数据）+ `spoken_bridge` & `speaker_notes`（衔接过渡 + 逐字口播稿）。
+   - **跑文本对抗性预审**：在画图前先校验逻辑因果链、拦截碎片词条/空话、核查跨页数字口径冲突（如 `4 亿` vs `4.5 亿`、`2500 万` vs `3727 万`）并确保讲稿完整。
+
+2. **Step 2 · 同源风格与自由构图**：
+   - **目录与过渡页**：调用 `engine/design/structural_slides.py` 按当前 `StyleTokens` 自动生成（**与正文统一采用亮纸底 `paper` + `paper_alt` 浅块，仅首尾封面/封底用 `dark_anchor`**，避免放映时“亮-黑-亮”闪屏突兀；且过渡页不重复目录标题）。
+   - **去 AI 味语言转化**：少用 `XXXX：YYYY` 冒号标签体与工整排比，拒绝连续多页“第一重/第二重道理”式说教，用真人汇报的直接陈述句与提问句起标题。
+   - **正文与封面页**：直接设计 1280×720 SVG，由 `engine/pptx/svg_adapter.py` 编译为**原生可编辑 DrawingML**；封面只做“主视觉 + 清晰标题 + 一句话副标”，不塞 KPI 和元标签小字。
+   - **按 PPT 类型决定配图密度与风格**：
+     - **时事政治 / 思政民生（40%–60% 配图）**：**严禁 AI 生图**，必须用真实新闻/开源摄影图；推荐 `kraft-paper` / `indigo-porcelain`。
+     - **科技产品 / 发布会（60%–80% 配图）**：推荐 `ikb` / `lemon-green`。
+     - **商业财经 / 工程数据 / 学术科研（10%–30% 配图）**：数据图表页严禁铺背景照；需要双击改数用 `engine/pptx/builder.mjs`。
+   - **字号级差铁律（`1280×720` SVG 有 `0.75×` 缩放，`px = pt × 1.333`）**：封面 `72–84px`｜巨号 KPI `60–80px`｜L1 论点标题 `38–42px`｜L2 小标 `24–26px`｜正文 `18–21px`｜眉题 `16px`｜来源 `14px`。
+
+3. **Step 3 · 一键编译（含讲稿写入与导出）+ 真机对抗性自审**：
+   - 运行 `svg-build --narrative <narrative_plan.json> --render --check-overflow`：
+     - 自动把 `speaker_notes` 写入每一页 PPTX 的演讲者备注（杜绝 `notes_len=0`）；
+     - 自动导出独立的 `speaker_script.md` 与 `speaker_script.docx`；
+     - 自动通过 PowerPoint COM 导出 1080p PNG、`contact_sheet.png` 并检测文本溢出。
+   - **对抗性自审**：打开 `contact_sheet.png` 与关键页 PNG，以“第一次拿到 PPT 上台直接念的陌生讲者 + 挑剔设计总监”视角逐页检查可念性、数据口径、0 AI 生图、无遮罩断层、留白与明暗节奏。
 
 ## 常用执行入口
 
 ```powershell
-# 1. 探测本机能力 & 查看可选 Style (magazine / swiss)
+# 1. 探测本机能力 & 查看可选 Style
 .venv\Scripts\python.exe scripts\studio_cli.py probe
 .venv\Scripts\python.exe scripts\studio_cli.py styles
 
-# 2. 一键完成：SVG 混合编译 -> 原生 DrawingML PPTX -> PowerPoint COM 1080p 渲染 -> 溢出检测
-.venv\Scripts\python.exe scripts\studio_cli.py svg-build --project <project_dir> --svg-subdir svg --out <out.pptx> --render --check-overflow
+# 2. 文本对抗性预审（画 SVG 前先过这一关）
+.venv\Scripts\python.exe scripts\studio_cli.py validate-plan --plan <project_dir>\narrative_plan.json
+
+# 3. 一键完成：文本校验 -> SVG 混合编译 -> 写入 Speaker Notes -> 导出 .md/.docx 讲稿 -> COM 渲染 -> 溢出检测
+.venv\Scripts\python.exe scripts\studio_cli.py svg-build --project <project_dir> --svg-subdir svg --narrative <project_dir>\narrative_plan.json --out <out.pptx> --render --check-overflow
 ```

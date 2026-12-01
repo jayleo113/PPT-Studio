@@ -102,3 +102,118 @@ def validate_narrative(
         "warning_count": sum(1 for i in issues if i.severity == "warning"),
         "issues": [asdict(i) for i in issues],
     }
+
+
+EMPTY_BUZZWORDS = ("赋能", "抓手", "协同演进", "生态闭环", "全面推进")
+
+
+def validate_narrative_plan(plan_path: str | Path) -> dict[str, Any]:
+    """Adversarial pre-SVG text audit for Script-First narrative_plan.json."""
+    import re
+
+    path = Path(plan_path)
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    slides = plan.get("slides", [])
+    mode = plan.get("mode", "speakable")
+    issues: list[NarrativeIssue] = []
+
+    if not plan.get("core_thesis", "").strip():
+        issues.append(NarrativeIssue("deck", "critical", "missing-core-thesis", "narrative_plan missing 'core_thesis'."))
+
+    roles = [s.get("role", "content") for s in slides]
+    if len(slides) >= 5:
+        if "toc" not in roles:
+            issues.append(NarrativeIssue("deck", "critical", "missing-toc-slide", "Decks with >=5 slides must include a 'toc' slide."))
+        if "transition" not in roles:
+            issues.append(NarrativeIssue("deck", "critical", "missing-transition-slide", "Decks with >=5 slides must include 'transition' slides."))
+
+    claims: list[str] = []
+    for idx, s in enumerate(slides, start=1):
+        role = s.get("role", "content")
+        claim = s.get("claim", "").strip()
+        notes = s.get("speaker_notes", "").strip()
+        bridge = s.get("spoken_bridge", "").strip()
+        reasoning = s.get("reasoning_lines", [])
+        scope = s.get("evidence_with_scope", "").strip()
+        claims.append(claim)
+
+        if not claim:
+            issues.append(NarrativeIssue(idx, "critical", "missing-claim", f"Slide {idx} missing 'claim'."))
+        if not notes:
+            issues.append(NarrativeIssue(idx, "critical", "missing-speaker-notes", f"Slide {idx} missing 'speaker_notes'."))
+
+        if role in {"transition", "content"} and not bridge:
+            issues.append(NarrativeIssue(idx, "warning", "missing-spoken-bridge", f"Slide {idx} ({role}) missing 'spoken_bridge'."))
+
+        if role == "transition" and len(re.sub(r"[^一-鿿]", "", claim)) <= 5:
+            issues.append(NarrativeIssue(idx, "critical", "empty-four-char-transition", f"Slide {idx} transition claim '{claim}' is too abstract; state a concrete thesis or question."))
+
+        if role == "toc":
+            chapters = s.get("chapters", [])
+            if not chapters:
+                issues.append(NarrativeIssue(idx, "critical", "missing-toc-chapters", "TOC slide missing 'chapters'."))
+            for ch in chapters:
+                ch_title = ch.get("title", "").strip()
+                if len(re.sub(r"[^一-鿿]", "", ch_title)) <= 5:
+                    issues.append(NarrativeIssue(idx, "critical", "empty-four-char-toc", f"TOC chapter '{ch_title}' is too abstract; state the argument progression."))
+
+        if mode == "speakable" and role == "content":
+            if not reasoning:
+                issues.append(NarrativeIssue(idx, "warning", "missing-reasoning-lines", f"Slide {idx} in speakable mode has no 'reasoning_lines'."))
+            for line in reasoning:
+                if " · " in line:
+                    issues.append(NarrativeIssue(idx, "critical", "fragmented-bullet-copy", f"Slide {idx} reasoning line '{line}' uses '·' fragment; write a complete speakable sentence."))
+
+        combined_text = " ".join([claim, notes, scope, *reasoning])
+        for bw in EMPTY_BUZZWORDS:
+            if bw in combined_text:
+                issues.append(NarrativeIssue(idx, "warning", "empty-buzzword", f"Slide {idx} uses buzzword '{bw}'; replace with concrete mechanism."))
+
+        if re.search(r"\d,\d{3}亿", combined_text):
+            issues.append(NarrativeIssue(idx, "critical", "unintuitive-cjk-number", f"Slide {idx} formats large Chinese unit with English comma (e.g. '1,087亿'); write '1087 亿' instead."))
+
+    critical_count = sum(1 for i in issues if i.severity == "critical")
+    pacing_fit = None
+    target_min = plan.get("target_duration_minutes")
+    deck_type = plan.get("deck_type")
+    if target_min and deck_type:
+        from engine.design.pacing import PACING_PROFILES, fit_deck_volume
+
+        if deck_type in PACING_PROFILES:
+            pacing_fit = fit_deck_volume(deck_type, float(target_min))
+            s_lo, s_hi = pacing_fit["total_slides_range"]
+            if len(slides) < s_lo or len(slides) > s_hi:
+                issues.append(
+                    NarrativeIssue(
+                        "deck",
+                        "warning",
+                        "slide-count-pacing-mismatch",
+                        f"{len(slides)} slides vs recommended {s_lo}-{s_hi} for {target_min}min {deck_type}.",
+                    )
+                )
+            total_spoken_chars = sum(
+                len(re.sub(r"\s+", "", s.get("speaker_notes", ""))) for s in slides
+            )
+            c_lo, c_hi = pacing_fit["spoken_chars_range"]
+            pacing_fit["actual_spoken_chars"] = total_spoken_chars
+            if total_spoken_chars < int(c_lo * 0.85) or total_spoken_chars > int(c_hi * 1.15):
+                issues.append(
+                    NarrativeIssue(
+                        "deck",
+                        "warning",
+                        "spoken-length-pacing-mismatch",
+                        f"Actual spoken notes {total_spoken_chars} chars vs target {c_lo}-{c_hi} chars for {target_min}min {deck_type}.",
+                    )
+                )
+
+    critical_count = sum(1 for i in issues if i.severity == "critical")
+    return {
+        "status": "PASS" if critical_count == 0 else "FAIL",
+        "mode": mode,
+        "slide_count": len(slides),
+        "pacing_fit": pacing_fit,
+        "claims": claims,
+        "critical_count": critical_count,
+        "warning_count": sum(1 for i in issues if i.severity == "warning"),
+        "issues": [asdict(i) for i in issues],
+    }
